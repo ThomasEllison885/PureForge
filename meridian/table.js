@@ -252,18 +252,18 @@ function validateDeck(ids, lookup, format = FORMATS.standard) {
   const counts = /* @__PURE__ */ new Map();
   for (const id of ids) counts.set(id, (counts.get(id) ?? 0) + 1);
   const factions2 = /* @__PURE__ */ new Set();
-  for (const [id, count] of counts) {
+  for (const [id, count2] of counts) {
     const card = lookup(id);
     if (card.faction !== "basic" && card.faction !== "neutral") factions2.add(card.faction);
     if (card.rarity === "basic") continue;
     const limit = card.rarity === "legendary" ? format.legendaryCopies : format.copies;
-    if (count > limit) problems.push(`${card.name}: at most ${limit} ${limit === 1 ? "copy" : "copies"}.`);
+    if (count2 > limit) problems.push(`${card.name}: at most ${limit} ${limit === 1 ? "copy" : "copies"}.`);
   }
   if (format.maxFactions != null && factions2.size > format.maxFactions) problems.push(`Use at most ${format.maxFactions} factions (this deck has ${factions2.size}).`);
   return problems;
 }
 function expand(list) {
-  return list.flatMap(([id, count]) => Array.from({ length: count }, () => id));
+  return list.flatMap(([id, count2]) => Array.from({ length: count2 }, () => id));
 }
 function basicDeck() {
   return expand([
@@ -8966,7 +8966,7 @@ function copyDeck(ids) {
 }
 function createGame(options = {}) {
   var _a3, _b;
-  const decks = [copyDeck((_a3 = options.decks) == null ? void 0 : _a3[0]), copyDeck((_b = options.decks) == null ? void 0 : _b[1])];
+  const decks2 = [copyDeck((_a3 = options.decks) == null ? void 0 : _a3[0]), copyDeck((_b = options.decks) == null ? void 0 : _b[1])];
   const state2 = {
     rng: (options.seed ?? 1) >>> 0,
     round: 1,
@@ -8974,7 +8974,7 @@ function createGame(options = {}) {
     initiative: 0,
     turnsTaken: 0,
     seq: 0,
-    players: [emptyPlayer(decks[0]), emptyPlayer(decks[1])],
+    players: [emptyPlayer(decks2[0]), emptyPlayer(decks2[1])],
     crews: [],
     regions: [],
     regionDeck: [],
@@ -9173,8 +9173,8 @@ function cardValue(cardId) {
   if (card.type === "outpost") return 2;
   return 1.5 + card.cost.supply * 0.4;
 }
-function discardPicks(view2, count) {
-  return [...view2.hand].sort((a, b) => cardValue(a.cardId) - cardValue(b.cardId)).slice(0, count).map((c) => c.iid);
+function discardPicks(view2, count2) {
+  return [...view2.hand].sort((a, b) => cardValue(a.cardId) - cardValue(b.cardId)).slice(0, count2).map((c) => c.iid);
 }
 function flipPicks(view2, options) {
   return options.filter((index) => {
@@ -9526,9 +9526,9 @@ function evaluate(state2, me) {
 var uid = 0;
 var nextId = (stem) => `${stem}${++uid}`;
 function hash(text) {
-  let h = 2166136261;
-  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
-  return h >>> 0;
+  let h2 = 2166136261;
+  for (let i = 0; i < text.length; i++) h2 = Math.imul(h2 ^ text.charCodeAt(i), 16777619);
+  return h2 >>> 0;
 }
 function rng(seed2) {
   let s = hash(seed2) || 1;
@@ -9549,7 +9549,7 @@ var SKIES = {
   ember: { top: "#140c10", mid: "#4a1a18", low: "#c4502a", sun: "#ffb070", sunX: 112, sunY: 40, sunR: 0 },
   jade: { top: "#10262a", mid: "#2f5a50", low: "#a8c49a", sun: "#f8f2c8", sunX: 118, sunY: 24, sunR: 8 }
 };
-function skyLayer(sky, w, h, stars = false) {
+function skyLayer(sky, w, h2, stars = false) {
   const g = nextId("sky");
   const glow = nextId("glow");
   let out = `<defs>
@@ -9558,11 +9558,11 @@ function skyLayer(sky, w, h, stars = false) {
     </linearGradient>
     <radialGradient id="${glow}"><stop offset="0" stop-color="${sky.sun}" stop-opacity="0.9"/><stop offset="1" stop-color="${sky.sun}" stop-opacity="0"/></radialGradient>
   </defs>
-  <rect width="${w}" height="${h}" fill="url(#${g})"/>`;
+  <rect width="${w}" height="${h2}" fill="url(#${g})"/>`;
   if (stars) {
     const r = rng(`stars${w}`);
     for (let i = 0; i < 26; i++) {
-      out += `<circle class="twinkle" style="animation-delay:${(r() * 4).toFixed(2)}s" cx="${(r() * w).toFixed(1)}" cy="${(r() * h * 0.45).toFixed(1)}" r="${(0.3 + r() * 0.5).toFixed(2)}" fill="#fff"/>`;
+      out += `<circle class="twinkle" style="animation-delay:${(r() * 4).toFixed(2)}s" cx="${(r() * w).toFixed(1)}" cy="${(r() * h2 * 0.45).toFixed(1)}" r="${(0.3 + r() * 0.5).toFixed(2)}" fill="#fff"/>`;
     }
   }
   if (sky.sunR > 0) {
@@ -9615,10 +9615,10 @@ function hills(seed2, w, base, amp, color) {
   }
   return `<path d="${d} L${w} 200 L0 200 Z" fill="${color}"/>`;
 }
-function sea(w, y, deep, light, h = 200) {
+function sea(w, y, deep, light, h2 = 200) {
   const g = nextId("sea");
   let out = `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${light}"/><stop offset="1" stop-color="${deep}"/></linearGradient></defs>`;
-  out += `<rect x="0" y="${y}" width="${w}" height="${h - y}" fill="url(#${g})"/>`;
+  out += `<rect x="0" y="${y}" width="${w}" height="${h2 - y}" fill="url(#${g})"/>`;
   out += `<g class="wave" opacity="0.55">`;
   for (let row = 0; row < 4; row++) {
     const yy = y + 3 + row * 5;
@@ -9641,11 +9641,11 @@ function palm(x, base, s, color, lean = 1) {
 function pine(x, base, s, color) {
   return `<path d="M${x} ${base - 18 * s} L${x - 5 * s} ${base - 7 * s} L${x - 2.5 * s} ${base - 7 * s} L${x - 6 * s} ${base} L${x + 6 * s} ${base} L${x + 2.5 * s} ${base - 7 * s} L${x + 5 * s} ${base - 7 * s} Z" fill="${color}"/>`;
 }
-function canopy(seed2, w, base, color, count = 9, size = 9) {
+function canopy(seed2, w, base, color, count2 = 9, size = 9) {
   const r = rng(seed2);
   let out = "";
-  for (let i = 0; i < count; i++) {
-    const x = i / (count - 1) * w + (r() - 0.5) * 8;
+  for (let i = 0; i < count2; i++) {
+    const x = i / (count2 - 1) * w + (r() - 0.5) * 8;
     const s = size * (0.7 + r() * 0.6);
     out += `<circle cx="${x.toFixed(1)}" cy="${(base - s * 0.6).toFixed(1)}" r="${s.toFixed(1)}" fill="${color}"/>`;
   }
@@ -9660,8 +9660,8 @@ function reeds(seed2, w, base, color) {
   let out = `<g class="sway">`;
   for (let i = 0; i < 26; i++) {
     const x = r() * w;
-    const h = 5 + r() * 9;
-    out += `<path d="M${x.toFixed(1)} ${base} q${(r() * 2 - 1).toFixed(1)} ${(-h / 2).toFixed(1)} ${(r() * 3 - 1.5).toFixed(1)} ${(-h).toFixed(1)}" stroke="${color}" stroke-width="0.7" fill="none"/>`;
+    const h2 = 5 + r() * 9;
+    out += `<path d="M${x.toFixed(1)} ${base} q${(r() * 2 - 1).toFixed(1)} ${(-h2 / 2).toFixed(1)} ${(r() * 3 - 1.5).toFixed(1)} ${(-h2).toFixed(1)}" stroke="${color}" stroke-width="0.7" fill="none"/>`;
   }
   return `${out}</g>`;
 }
@@ -9680,12 +9680,12 @@ function smoke(x, y, color, n = 5) {
   }
   return out;
 }
-function rain(w, h) {
+function rain(w, h2) {
   let out = `<g class="rain" stroke="#b8c6d4" stroke-width="0.4" opacity="0.55">`;
   const r = rng("rain");
   for (let i = 0; i < 40; i++) {
     const x = r() * (w + 40) - 20;
-    const y = r() * h;
+    const y = r() * h2;
     out += `<path d="M${x.toFixed(1)} ${y.toFixed(1)} l-3 8"/>`;
   }
   return `${out}</g>`;
@@ -9979,6 +9979,322 @@ function signInGate(host) {
   });
 }
 
+// apps/table/builder.ts
+var DECKS_KEY = "meridian.decks";
+var FORMAT = FORMATS.standard;
+var FACTION_IDS = factions.map((f2) => f2.id);
+var SHORT = Object.fromEntries(factions.map((f2) => [f2.id, f2.short]));
+SHORT.basic = "Basic";
+SHORT.neutral = "Neutral";
+var COLOR = Object.fromEntries(factions.map((f2) => [f2.id, f2.color]));
+COLOR.basic = "#8a7a5a";
+COLOR.neutral = "#8a7a5a";
+var TYPES = ["crew", "order", "outpost", "venture"];
+var TYPE_PLURAL = { crew: "Crews", order: "Orders", outpost: "Outposts", venture: "Ventures" };
+var h;
+function initBuilder(helpers) {
+  h = helpers;
+}
+function knownCard(id) {
+  if (typeof id !== "string") return false;
+  try {
+    getCard(id);
+    return true;
+  } catch {
+    return false;
+  }
+}
+function loadDecks() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(DECKS_KEY) ?? "[]");
+    if (!Array.isArray(raw)) return [];
+    return raw.flatMap((d) => {
+      if (!d || typeof d !== "object") return [];
+      const deck = d;
+      if (typeof deck.id !== "string" || !Array.isArray(deck.cards)) return [];
+      return [{ id: deck.id, name: typeof deck.name === "string" && deck.name.trim() ? deck.name : "Untitled deck", cards: deck.cards.filter(knownCard), updated: Number(deck.updated) || 0 }];
+    });
+  } catch {
+    return [];
+  }
+}
+function storeDecks(decks2) {
+  try {
+    localStorage.setItem(DECKS_KEY, JSON.stringify(decks2));
+  } catch {
+  }
+}
+var decks = loadDecks();
+var savedDecks = () => decks;
+var findDeck = (id) => decks.find((d) => d.id === id);
+function deckProblems(cards) {
+  return validateDeck(cards, getCard, FORMAT);
+}
+var deckReady = (cards) => deckProblems(cards).length === 0;
+function deckFactions(cards) {
+  const counts = /* @__PURE__ */ new Map();
+  for (const id of cards) {
+    const f2 = getCard(id).faction;
+    if (f2 !== "basic" && f2 !== "neutral") counts.set(f2, (counts.get(f2) ?? 0) + 1);
+  }
+  return [...counts].sort((a, b) => b[1] - a[1]).map(([f2]) => f2);
+}
+var factionColor = (f2) => COLOR[f2] ?? "#8a7a5a";
+var factionShort = (f2) => SHORT[f2] ?? f2;
+var editing = null;
+var filters = { faction: "all", type: "all", cost: "all", q: "", inDeck: false };
+var note = "";
+var isBuilding = () => editing != null;
+function newId() {
+  return `d${Date.now().toString(36)}${Math.floor(Math.random() * 1e6).toString(36)}`;
+}
+function persist() {
+  if (!editing) return;
+  editing.updated = Date.now();
+  const at = decks.findIndex((d) => d.id === editing.id);
+  if (at >= 0) decks[at] = { ...editing, cards: [...editing.cards] };
+  else decks.unshift({ ...editing, cards: [...editing.cards] });
+  storeDecks(decks);
+}
+function openBuilder(from) {
+  note = "";
+  filters = { faction: "all", type: "all", cost: "all", q: "", inDeck: false };
+  const saved = from.saved ? findDeck(from.saved) : void 0;
+  if (saved) {
+    editing = { ...saved, cards: [...saved.cards] };
+    return;
+  }
+  const starter = from.starter ? STARTER_DECKS.find((d) => d.id === from.starter) : void 0;
+  editing = starter ? { id: newId(), name: `${starter.name} (my copy)`, cards: [...starter.cards], updated: Date.now() } : { id: newId(), name: "New deck", cards: [], updated: Date.now() };
+  persist();
+}
+function closeBuilder() {
+  const id = (editing == null ? void 0 : editing.id) ?? null;
+  editing = null;
+  return id;
+}
+function count(id) {
+  return editing ? editing.cards.filter((c) => c === id).length : 0;
+}
+function limitOf(card) {
+  if (card.rarity === "basic") return FORMAT.deckSize;
+  return card.rarity === "legendary" ? FORMAT.legendaryCopies : FORMAT.copies;
+}
+function blockReason(card) {
+  if (!editing) return "";
+  if (editing.cards.length >= FORMAT.deckSize) return `The deck is full at ${FORMAT.deckSize}. Remove a card first.`;
+  if (count(card.id) >= limitOf(card)) return card.rarity === "legendary" ? "Only 1 copy of a Legendary." : `At most ${FORMAT.copies} copies.`;
+  const used = deckFactions(editing.cards);
+  if (card.faction !== "basic" && card.faction !== "neutral" && !used.includes(card.faction) && FORMAT.maxFactions != null && used.length >= FORMAT.maxFactions) {
+    return `A deck uses at most ${FORMAT.maxFactions} factions. This one already has ${used.map(factionShort).join(" and ")}.`;
+  }
+  return "";
+}
+function add(id) {
+  if (!editing) return;
+  const card = getCard(id);
+  const why = blockReason(card);
+  if (why) {
+    note = why;
+    return;
+  }
+  editing.cards.push(id);
+  note = "";
+  persist();
+}
+function remove(id) {
+  if (!editing) return;
+  const at = editing.cards.lastIndexOf(id);
+  if (at < 0) return;
+  editing.cards.splice(at, 1);
+  note = "";
+  persist();
+}
+function fillWithBasics() {
+  if (!editing) return;
+  const order = ["musketeer", "pikeman", "dispatch-rider", "pathfinder", "deckhand", "veteran-marine", "ox-cart-teamsters", "field-surgeon", "rally-the-banners", "musket-volley"];
+  let i = 0;
+  while (editing.cards.length < FORMAT.deckSize) {
+    editing.cards.push(order[i % order.length]);
+    i += 1;
+  }
+  note = "";
+  persist();
+}
+function builderClick(target2) {
+  const d = target2.dataset;
+  if (d.badd) {
+    add(d.badd);
+    return "handled";
+  }
+  if (d.bdel) {
+    remove(d.bdel);
+    return "handled";
+  }
+  if (d.bfilter && d.bvalue != null) {
+    const key = d.bfilter;
+    filters = { ...filters, [key]: filters[key] === d.bvalue && d.bvalue !== "all" ? "all" : d.bvalue };
+    return "handled";
+  }
+  switch (d.go) {
+    case "b-indeck":
+      filters = { ...filters, inDeck: !filters.inDeck };
+      return "handled";
+    case "b-fill":
+      fillWithBasics();
+      return "handled";
+    case "b-clear":
+      if (editing && editing.cards.length) {
+        if (note !== "clear?") {
+          note = "clear?";
+          return "handled";
+        }
+        editing.cards = [];
+        persist();
+      }
+      note = "";
+      return "handled";
+    case "b-delete":
+      if (!editing) return "handled";
+      if (note !== "delete?") {
+        note = "delete?";
+        return "handled";
+      }
+      decks = decks.filter((x) => x.id !== editing.id);
+      storeDecks(decks);
+      editing = null;
+      return "back";
+    case "b-back":
+      return "back";
+    case "b-play":
+      return editing && deckReady(editing.cards) ? "play" : "handled";
+  }
+  return null;
+}
+function builderInput(target2) {
+  if (!editing || !(target2 instanceof HTMLInputElement)) return false;
+  if (target2.dataset.b === "name") {
+    editing.name = target2.value.slice(0, 40);
+    persist();
+    return false;
+  }
+  if (target2.dataset.b === "search") {
+    filters = { ...filters, q: target2.value };
+    return true;
+  }
+  return false;
+}
+var costBucket = (cost) => Math.min(Math.max(cost, 1), 6);
+function matches(card) {
+  if (filters.inDeck && count(card.id) === 0) return false;
+  if (filters.faction !== "all" && card.faction !== filters.faction) return false;
+  if (filters.type !== "all" && card.type !== filters.type) return false;
+  if (filters.cost !== "all" && costBucket(card.cost.supply) !== Number(filters.cost)) return false;
+  const q = filters.q.trim().toLowerCase();
+  if (q && !`${card.name} ${card.text} ${card.subtypes.join(" ")} ${card.keywords.join(" ")}`.toLowerCase().includes(q)) return false;
+  return true;
+}
+var FACTION_ORDER = ["basic", ...FACTION_IDS, "neutral"];
+var sortPool = (a, b) => FACTION_ORDER.indexOf(a.faction) - FACTION_ORDER.indexOf(b.faction) || a.cost.supply - b.cost.supply || a.name.localeCompare(b.name);
+function chips(key, options) {
+  return options.map(([value, label]) => {
+    const on2 = filters[key] === value;
+    const swatch = key === "faction" && value !== "all" ? `<i class="swatch" style="--faction:${factionColor(value)}"></i>` : "";
+    return `<button type="button" class="chip ${on2 ? "on" : ""}" aria-pressed="${on2}" data-bfilter="${key}" data-bvalue="${value}">${swatch}${h.esc(label)}</button>`;
+  }).join("");
+}
+function poolCard(card) {
+  const n = count(card.id);
+  const limit = limitOf(card);
+  const why = blockReason(card);
+  const full = n >= limit;
+  const otherFaction = why.startsWith("A deck uses");
+  const badge = n ? `<span class="in-deck">${n}${card.rarity === "basic" ? "" : `/${limit}`}</span>` : "";
+  return `<div class="pool-card ${n ? "has" : ""} ${otherFaction ? "blocked" : ""}">
+    ${h.cardFace(card, { cls: "pool", attrs: `data-badd="${card.id}" data-look="${card.id}" title="${h.esc(why || `Add ${card.name}`)}"`, badge })}
+    <div class="pool-ctl">
+      <button type="button" class="chip" data-bdel="${card.id}" ${n ? "" : "disabled"} aria-label="Remove one ${h.esc(card.name)}">\u2212</button>
+      <span>${n}${card.rarity === "basic" ? "" : ` / ${limit}`}</span>
+      <button type="button" class="chip" data-badd="${card.id}" ${why ? "disabled" : ""} aria-label="Add one ${h.esc(card.name)}">+</button>
+    </div>
+  </div>`;
+}
+function curve(cards) {
+  const buckets = [1, 2, 3, 4, 5, 6].map((c) => cards.filter((id) => costBucket(getCard(id).cost.supply) === c).length);
+  const top = Math.max(4, ...buckets);
+  const bars = buckets.map((n, i) => `<div class="bar"><span class="bar-n">${n || ""}</span><span class="bar-fill" style="height:${n / top * 100}%"></span><span class="bar-c">${i === 0 ? "1" : i === 5 ? "6+" : i + 1}</span></div>`).join("");
+  return `<div class="curve" aria-label="Cards by Supply cost">${bars}</div>`;
+}
+function deckList(cards) {
+  const counts = /* @__PURE__ */ new Map();
+  for (const id of cards) counts.set(id, (counts.get(id) ?? 0) + 1);
+  const groups = TYPES.map((type) => {
+    const rows = [...counts].map(([id, n]) => ({ card: getCard(id), n })).filter((r) => r.card.type === type).sort((a, b) => a.card.cost.supply - b.card.cost.supply || a.card.name.localeCompare(b.card.name));
+    if (!rows.length) return "";
+    const total = rows.reduce((t, r) => t + r.n, 0);
+    const lines = rows.map(({ card, n }) => `<li class="deck-row" style="--faction:${factionColor(card.faction)}">
+        <span class="row-cost">${card.cost.supply}</span>
+        <span class="row-name" data-look="${card.id}" title="Right-click to read">${h.esc(card.name)}${card.rarity === "legendary" ? " \u2605" : ""}</span>
+        <span class="row-n">\xD7${n}</span>
+        <button type="button" class="row-btn" data-bdel="${card.id}" aria-label="Remove one ${h.esc(card.name)}">\u2212</button>
+        <button type="button" class="row-btn" data-badd="${card.id}" ${blockReason(card) ? "disabled" : ""} aria-label="Add one ${h.esc(card.name)}">+</button>
+      </li>`).join("");
+    return `<h4>${TYPE_PLURAL[type]} <small>${total}</small></h4><ul>${lines}</ul>`;
+  }).join("");
+  return groups || `<p class="muted small empty-deck">Click cards on the left to add them. A deck is ${FORMAT.deckSize} cards from up to ${FORMAT.maxFactions} factions, plus any Basics and Neutral cards.</p>`;
+}
+function builderView() {
+  if (!editing) return "";
+  const cards = editing.cards;
+  const problems = deckProblems(cards).filter((p) => !p.startsWith(`A ${FORMAT.name} deck has exactly`));
+  const size = cards.length;
+  const ready = size === FORMAT.deckSize && problems.length === 0;
+  const used = deckFactions(cards);
+  const pool = allCards.filter(matches).sort(sortPool);
+  const factionChips = chips("faction", [["all", "All"], ["basic", "Basic"], ...FACTION_IDS.map((f2) => [f2, factionShort(f2)]), ["neutral", "Neutral"]]);
+  const typeChips = chips("type", [["all", "Any type"], ...TYPES.map((t) => [t, TYPE_PLURAL[t]])]);
+  const costChips = chips("cost", [["all", "Any cost"], ["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"], ["6", "6+"]]);
+  const typeCounts = TYPES.map((t) => `${cards.filter((id) => getCard(id).type === t).length} ${TYPE_PLURAL[t]}`).join(" \xB7 ");
+  const status = ready ? `<p class="deck-ok">Ready to sail.</p>` : `<ul class="deck-problems">${size !== FORMAT.deckSize ? `<li>${size < FORMAT.deckSize ? `Add ${FORMAT.deckSize - size} more` : `Remove ${size - FORMAT.deckSize}`} to reach ${FORMAT.deckSize}.</li>` : ""}${problems.map((p) => `<li>${h.esc(p)}</li>`).join("")}</ul>`;
+  const noteLine = note === "clear?" ? `<p class="b-note">Click Clear again to empty this deck.</p>` : note === "delete?" ? `<p class="b-note">Click Delete again to throw this deck away. This can't be undone.</p>` : note ? `<p class="b-note">${h.esc(note)}</p>` : "";
+  const flags = used.length ? used.map((f2) => `<span class="flag" style="--faction:${factionColor(f2)}">${h.esc(factionShort(f2))}</span>`).join("") : `<span class="muted small">No faction yet</span>`;
+  return `<section class="builder">
+    <div class="builder-top">
+      <button type="button" class="chip" data-go="b-back">\u2190 All decks</button>
+      <input class="deck-name" data-b="name" value="${h.esc(editing.name)}" maxlength="40" aria-label="Deck name">
+      <span class="b-size ${ready ? "ok" : ""}">${size} / ${FORMAT.deckSize}</span>
+      <button type="button" class="brass b-play" data-go="b-play" ${ready ? "" : "disabled"}>Play this deck</button>
+    </div>
+    <div class="builder-body">
+      <div class="pool">
+        <div class="filters">
+          <div class="chip-row">${factionChips}</div>
+          <div class="chip-row">${typeChips}<span class="gap"></span>${costChips}</div>
+          <div class="chip-row">
+            <input class="b-search" data-b="search" type="search" placeholder="Search names, rules, Soldier, Raid\u2026" value="${h.esc(filters.q)}" aria-label="Search cards">
+            <button type="button" class="chip ${filters.inDeck ? "on" : ""}" data-go="b-indeck" aria-pressed="${filters.inDeck}">Only cards in this deck</button>
+          </div>
+        </div>
+        <p class="muted small pool-hint">${pool.length} cards. Click a card to add it. Right-click to read it large.</p>
+        <div class="pool-grid">${pool.map(poolCard).join("") || `<p class="muted">No cards match.</p>`}</div>
+      </div>
+      <aside class="deck-panel">
+        <div class="flags">${flags}</div>
+        ${curve(cards)}
+        <p class="muted small type-counts">${typeCounts}</p>
+        ${status}
+        ${noteLine}
+        <div class="deck-list">${deckList(cards)}</div>
+        <div class="deck-tools">
+          <button type="button" class="chip" data-go="b-fill" ${size >= FORMAT.deckSize ? "disabled" : ""}>Fill with Basics</button>
+          <button type="button" class="chip" data-go="b-clear" ${size ? "" : "disabled"}>Clear</button>
+          <button type="button" class="chip quiet danger" data-go="b-delete">Delete deck</button>
+        </div>
+      </aside>
+    </div>
+  </section>`;
+}
+
 // apps/table/main.ts
 var mode = "captain";
 var HUMAN = 0;
@@ -9999,7 +10315,7 @@ var picked = /* @__PURE__ */ new Set();
 var hits = {};
 var armConcede = false;
 var error = "";
-var note = "";
+var note2 = "";
 var selected = null;
 var fx2 = null;
 var routes = /* @__PURE__ */ new Map();
@@ -10019,11 +10335,10 @@ function loadSetup() {
   try {
     const saved = JSON.parse(localStorage.getItem(SETUP_KEY) ?? "null");
     if (!saved) return fallback;
-    const decks = new Set(STARTER_DECKS.map((d) => d.id));
     return {
       mode: saved.mode === "deckhand" || saved.mode === "hotseat" ? saved.mode : "captain",
-      deck: saved.deck && decks.has(saved.deck) ? saved.deck : fallback.deck,
-      foeDeck: saved.foeDeck && (saved.foeDeck === "random" || decks.has(saved.foeDeck)) ? saved.foeDeck : "random"
+      deck: saved.deck && playable2(saved.deck) ? saved.deck : fallback.deck,
+      foeDeck: saved.foeDeck && (saved.foeDeck === "random" || playable2(saved.foeDeck)) ? saved.foeDeck : "random"
     };
   } catch {
     return fallback;
@@ -10032,14 +10347,28 @@ function loadSetup() {
 var setup = loadSetup();
 var choosing = true;
 var foeDeckName = "";
+var CUSTOM = "custom:";
+function playable2(choice) {
+  if (choice.startsWith(CUSTOM)) {
+    const deck = findDeck(choice.slice(CUSTOM.length));
+    return deck != null && deckReady(deck.cards);
+  }
+  return STARTER_DECKS.some((d) => d.id === choice);
+}
 function deckOf(choice) {
   if (choice === "random") return STARTER_DECKS[Math.floor(Math.random() * STARTER_DECKS.length)];
+  if (choice.startsWith(CUSTOM)) {
+    const deck = findDeck(choice.slice(CUSTOM.length));
+    if (deck && deckReady(deck.cards)) return deck;
+  }
   return STARTER_DECKS.find((d) => d.id === choice) ?? STARTER_DECKS[0];
 }
+var myDeckName = "";
 var FACTION_COLOR = Object.fromEntries(factions.map((f2) => [f2.id, f2.color]));
 FACTION_COLOR.neutral = "#8a7a5a";
 FACTION_COLOR.basic = "#8a7a5a";
 required("rose").innerHTML = compassRose();
+initBuilder({ cardFace: (def, opts) => cardFace(def, opts), esc: (value) => esc2(value) });
 function yourDecision() {
   const decision = state.decision;
   if (!decision || decision.player !== seat) return null;
@@ -10104,7 +10433,8 @@ var KEYWORD_HELP = {
   raid: "When you take a Region from your opponent, steal a random Stores card.",
   scout: "See face-down Regions next to it; from Harbor, see Regions 1 and 5.",
   escort: "Enemy Orders can't target your other crews here.",
-  ambush: "Can also be played during an Ambush window at Claim."
+  ambush: "Can also be played during an Ambush window at Claim.",
+  survey: "Look at hidden coasts, up to the number on the card. You may flip any you looked at. No one lands."
 };
 var LESSON_SEEN_KEY = "meridian.lessonSeen";
 var COACH_KEY = "meridian.coach";
@@ -10216,8 +10546,7 @@ var LESSON = [
 ];
 function lessonWords() {
   const keys = Object.entries(KEYWORD_HELP).map(([key, help]) => `<p><b>${cap2(key)}.</b> ${esc2(help)}</p>`).join("");
-  return `<p>The sentence in the helm is the next decision. Glowing spots are legal. Click a card, then click where it goes. Right-click a card to read it large.</p>
-    <p><b>Survey</b> looks at hidden coasts. It does not March a crew in, so nobody lands.</p>
+  return `<p>The sentence in the helm is the next decision. Glowing spots are legal. Click a card, then click where it goes. Click the picture on a card to read it large. The notes beside it explain Swift, Survey, and the rest.</p>
     <div class="lesson-keys">${keys}</div>
     <p>Tips can sit under that sentence while you play. Turn them off whenever you like. How to play stays in the header, and on the screen where you choose a deck.</p>`;
 }
@@ -10323,6 +10652,9 @@ function cardFace(def, opts = {}) {
   const accent = accentOf(opts.owner ?? null);
   const goods = def.cost.goods.map((g) => `<span class="good good-${g}" title="Requires ${cap2(g)}">${icon(GOOD_ICON[g])}</span>`).join("");
   const stats = def.type === "crew" ? `<div class="stats"><span class="stat might" title="Might"><b>${def.might}</b></span><span class="stat endure" title="Endurance">${icon("shield")}<b>${def.endurance}</b></span></div>` : "";
+  const huge = (opts.cls ?? "").split(/\s+/).includes("huge");
+  const settingAside = (opts.attrs ?? "").includes("data-pick");
+  const look = huge || settingAside ? "" : ` data-inspect="${esc2(def.id)}" title="See full size"`;
   return `<article class="card type-${def.type} rarity-${def.rarity} faction-${def.faction} ${opts.cls ?? ""}" style="--accent:${accent};--faction:${FACTION_COLOR[def.faction]};${opts.style ?? ""}" ${opts.iid ? `data-card="${esc2(opts.iid)}"` : ""} ${opts.attrs ?? ""}>
     <div class="card-inner">
       <div class="card-head">
@@ -10331,7 +10663,7 @@ function cardFace(def, opts = {}) {
         <h3 class="card-name">${esc2(def.name)}</h3>
         <span class="seal" style="--faction:${FACTION_COLOR[def.faction]}" title="${def.faction === "basic" ? "Basic" : def.faction === "captains" ? "Free Captains" : cap2(def.faction)}">${icon("compass")}</span>
       </div>
-      <div class="card-art">${cardArt(def, accent)}</div>
+      <div class="card-art"${look}>${cardArt(def, accent)}</div>
       <div class="type-line">${esc2(typeLine(def))}</div>
       <div class="text-box">${rulesText(def)}</div>
       ${stats}
@@ -10370,7 +10702,7 @@ function unit(seen, crew) {
   const stepper = assignable ? `<div class="stepper"><button type="button" data-bump="${esc2(crew.iid)}" data-dir="-1" aria-label="Less damage">\u2212</button><b>${hits[crew.iid] ?? 0}</b><button type="button" data-bump="${esc2(crew.iid)}" data-dir="1" aria-label="More damage">+</button></div>` : "";
   const clickable = canAct || route;
   return `<div class="${cls}" style="--accent:${SEAT_COLOR[crew.owner]}" ${clickable ? `role="button" tabindex="0"` : ""} data-crew="${esc2(crew.iid)}" ${route ? `data-route="${route}"` : ""} title="${esc2(`${def.name}. Might ${might}, Endurance ${endure}${crew.damage ? `, ${crew.damage} damage` : ""}. ${def.text}`)}">
-    <div class="unit-art">${cardArt(def, SEAT_COLOR[crew.owner])}</div>
+    <div class="unit-art" data-inspect="${esc2(def.id)}" title="See full size">${cardArt(def, SEAT_COLOR[crew.owner])}</div>
     <div class="unit-name">${esc2(def.name)}</div>
     ${keys}
     <div class="unit-stats"><span class="might">${might}</span><span class="endure">${endure - crew.damage}</span></div>
@@ -10403,7 +10735,7 @@ function regionColumn(seen, index) {
   if (spot.faceUp && known) {
     const goods = known.goods.map((g) => `<span class="good good-${g}" title="${cap2(g)}">${icon(GOOD_ICON[g])}</span>`).join("");
     const banner = spot.controller != null ? `<span class="flag-banner ${(fx2 == null ? void 0 : fx2.control.has(index)) ? "fx-plant" : ""}" style="--accent:${SEAT_COLOR[spot.controller]}" title="${seatName(spot.controller)} controls">${icon("banner")}</span>` : "";
-    const post = spot.outpost ? `<span class="outpost-chip" style="--accent:${SEAT_COLOR[spot.outpost.owner]}" title="${esc2(getCard(spot.outpost.cardId).text)}">${icon("crate")}${esc2(cardName(spot.outpost.cardId))}</span>` : "";
+    const post = spot.outpost ? `<button type="button" class="outpost-chip" style="--accent:${SEAT_COLOR[spot.outpost.owner]}" data-inspect="${esc2(spot.outpost.cardId)}" title="See ${esc2(cardName(spot.outpost.cardId))} full size">${icon("crate")}${esc2(cardName(spot.outpost.cardId))}</button>` : "";
     face = `<div class="region-card ${known.hazard ? "hazard" : ""} ${(fx2 == null ? void 0 : fx2.flips.has(index)) ? "fx-reveal" : ""}">
       <div class="region-art">${regionArt(known)}</div>
       <div class="region-head"><h3>${esc2(known.name)}</h3><span class="renown-ribbon" title="Renown at each Claim">${icon("star")}<b>${known.renown}</b></span></div>
@@ -10484,7 +10816,7 @@ function crest(player, seen) {
     <div class="crest-badge">${icon("ship")}</div>
     <div><div class="crest-name">${seatName(player)}${player === seat && !vsComputer() ? " <small>(you)</small>" : ""}${vsComputer() && player === AI_SEAT ? ` <small>computer</small>` : ""}</div>
     <div class="crest-sub">${icon("star")} ${seen.renown[player]} Renown${init ? ` \xB7 ${icon("compass")} Initiative` : ""}</div>
-    <div class="crest-deck">${esc2(player === HUMAN || !vsComputer() && player === 0 ? deckOf(setup.deck).name : foeDeckName)}</div></div>
+    <div class="crest-deck">${esc2(player === HUMAN || !vsComputer() && player === 0 ? myDeckName : foeDeckName)}</div></div>
   </div>`;
 }
 function foeRow(seen) {
@@ -10516,10 +10848,10 @@ function handFan(seen) {
   const cards = seen.hand.map((card, i) => {
     var _a4;
     const def = getCard(card.cardId);
-    const playable2 = all.some((a) => (a.type === "play" || a.type === "stow") && a.iid === card.iid);
+    const playable3 = all.some((a) => (a.type === "play" || a.type === "stow") && a.iid === card.iid);
     const cls = [
       "in-hand",
-      choosing2 ? "choosable" : playable2 ? "playable" : "idle",
+      choosing2 ? "choosable" : playable3 ? "playable" : "idle",
       selected === card.iid ? "selected" : "",
       picked.has(card.iid) ? "set-aside" : ""
     ].join(" ");
@@ -10662,7 +10994,7 @@ function helm(seen) {
     <p class="prompt">${esc2(prompt(seen))}</p>
     ${coachText(seen) ? `<p class="coach">${esc2(coachText(seen))} <button type="button" class="chip quiet" data-go="coach-off">Hide tips</button></p>` : ""}
     ${error ? `<p class="alert">${esc2(error)}</p>` : ""}
-    ${note ? `<p class="small muted note">${esc2(note)}</p>` : ""}
+    ${note2 ? `<p class="small muted note">${esc2(note2)}</p>` : ""}
     ${ambushHint}
     ${tray ? `<div class="tray">${tray}<button type="button" class="chip quiet" data-go="deselect">Cancel</button></div>` : ""}
     <div class="big-row">${big.join("")}</div>
@@ -10682,10 +11014,17 @@ function computeRoutes(seen) {
     if (key && !routes.has(key)) routes.set(key, action);
   }
 }
+function inspectNotes(def) {
+  const rows = def.keywords.map((key) => [cap2(key), KEYWORD_HELP[key] ?? ""]);
+  if (/\bSurveys?\b/.test(def.text)) rows.push(["Survey", KEYWORD_HELP.survey ?? ""]);
+  const body = rows.map(([name, help]) => `<p><b>${esc2(name)}.</b> ${esc2(help)}</p>`).join("");
+  return `${body}<p class="muted small">Click anywhere to close.</p>`;
+}
 function inspectOverlay() {
   if (!inspecting) return "";
-  return `<div class="inspect" data-go="close-inspect"><div class="inspect-card">${cardFace(getCard(inspecting), { cls: "huge", owner: seat })}
-    <div class="inspect-keys">${getCard(inspecting).keywords.map((k) => `<p><b>${cap2(k)}.</b> ${esc2(KEYWORD_HELP[k] ?? "")}</p>`).join("")}<p class="muted small">Click anywhere to close.</p></div></div></div>`;
+  const def = getCard(inspecting);
+  return `<div class="inspect" data-go="close-inspect"><div class="inspect-card">${cardFace(def, { cls: "huge", owner: seat })}
+    <div class="inspect-keys">${inspectNotes(def)}</div></div></div>`;
 }
 var FACTION_NAME2 = Object.fromEntries(factions.map((f2) => [f2.id, f2.name]));
 var FACTION_PLAN = Object.fromEntries(factions.map((f2) => [f2.id, f2.plan]));
@@ -10715,6 +11054,7 @@ function deckPicker() {
       <div class="tile-keys">${keys}</div>
       <p class="tile-names">${shown.map((id) => esc2(getCard(id).name)).join(" \xB7 ")}</p>
       <span class="tile-check">${on2 ? "Your deck" : "Choose"}</span>
+      <button type="button" class="chip quiet tile-copy" data-bcopy="${deck.id}" title="Start a deck of your own from this one">Copy and edit</button>
     </div>`;
   }).join("");
   const modes = [
@@ -10722,12 +11062,30 @@ function deckPicker() {
     ["deckhand", "The Deckhand", "An easier computer opponent"],
     ["hotseat", "A friend", "Two players, one screen"]
   ];
-  const modeButtons = modes.map(([value, name, note2]) => `<button type="button" class="seg ${setup.mode === value ? "on" : ""}" aria-pressed="${setup.mode === value}" data-mode="${value}"><b>${name}</b><small>${note2}</small></button>`).join("");
-  const foes = [["random", "Random"], ...STARTER_DECKS.map((d) => [d.id, d.name])].map(([value, name]) => `<button type="button" class="chip ${setup.foeDeck === value ? "on" : ""}" aria-pressed="${setup.foeDeck === value}" data-foe="${value}">${esc2(name)}</button>`).join("");
+  const modeButtons = modes.map(([value, name, note3]) => `<button type="button" class="seg ${setup.mode === value ? "on" : ""}" aria-pressed="${setup.mode === value}" data-mode="${value}"><b>${name}</b><small>${note3}</small></button>`).join("");
+  const mine = savedDecks().map((deck) => {
+    const choice = CUSTOM + deck.id;
+    const on2 = setup.deck === choice;
+    const ready = deckReady(deck.cards);
+    const flags = deckFactions(deck.cards);
+    const band = flags.length ? flags.map((f2) => `<span class="flag" style="--faction:${factionColor(f2)}">${esc2(factionShort(f2))}</span>`).join("") : `<span class="flag">Basics</span>`;
+    return `<div class="my-deck ${on2 ? "on" : ""} ${ready ? "" : "unfinished"}" ${ready ? `role="radio" aria-checked="${on2}" tabindex="0" data-deck="${choice}"` : ""}>
+      <div class="flags">${band}</div>
+      <h3>${esc2(deck.name)}</h3>
+      <p class="muted small">${ready ? `${deck.cards.length} cards \xB7 ready` : `Unfinished \xB7 ${deck.cards.length} of 40`}</p>
+      <div class="my-deck-foot">
+        <button type="button" class="chip" data-bedit="${deck.id}">Edit</button>
+        ${ready ? `<span class="tile-check">${on2 ? "Your deck" : "Choose"}</span>` : ""}
+      </div>
+    </div>`;
+  }).join("");
+  const foes = [["random", "Random"], ...STARTER_DECKS.map((d) => [d.id, d.name]), ...savedDecks().filter((d) => deckReady(d.cards)).map((d) => [CUSTOM + d.id, d.name])].map(([value, name]) => `<button type="button" class="chip ${setup.foeDeck === value ? "on" : ""}" aria-pressed="${setup.foeDeck === value}" data-foe="${value}">${esc2(name)}</button>`).join("");
   return `<section class="picker">
     <p class="kicker">Choose your expedition</p>
     <h2>Which flag do you sail under?</h2>
     <div class="deck-grid" role="radiogroup" aria-label="Your deck">${tiles}</div>
+    <div class="my-decks-head"><span class="zone-label">Your decks</span><span class="muted small">Build your own from all 155 cards. Saved in this browser.</span></div>
+    <div class="my-decks" role="radiogroup" aria-label="Your own decks">${mine}<button type="button" class="my-deck new-deck" data-go="b-new"><span class="plus">+</span><b>Build a new deck</b><small>Start empty, or copy a starter above</small></button></div>
     <div class="picker-foot">
       <div class="picker-group"><span class="zone-label">Your opponent</span><div class="segs">${modeButtons}</div></div>
       <div class="picker-group"><span class="zone-label">${setup.mode === "hotseat" ? "Your friend's deck" : "Their deck"}</span><div class="foe-chips">${foes}</div></div>
@@ -10745,12 +11103,21 @@ function saveSetup() {
   } catch {
   }
 }
+var wasBuilding = false;
 function render() {
   var _a3, _b, _c, _d, _e;
   if (choosing) {
     table.innerHTML = "";
     cover.hidden = false;
-    cover.innerHTML = deckPicker() + inspectOverlay();
+    const keep = [cover, cover.querySelector(".pool-grid"), cover.querySelector(".deck-list")].map((el) => (el == null ? void 0 : el.scrollTop) ?? 0);
+    const building = isBuilding();
+    cover.innerHTML = (building ? builderView() : deckPicker()) + inspectOverlay();
+    cover.classList.toggle("building", building);
+    [cover, cover.querySelector(".pool-grid"), cover.querySelector(".deck-list")].forEach((el, i) => {
+      if (el && building === wasBuilding) el.scrollTop = keep[i];
+    });
+    if (!building || !wasBuilding) cover.scrollTop = 0;
+    wasBuilding = building;
     return;
   }
   const seen = view();
@@ -10864,8 +11231,11 @@ function boot(nextSeed) {
   var _a3;
   seed = nextSeed >>> 0 || 1;
   mode = setup.mode;
+  if (!playable2(setup.deck)) setup = { ...setup, deck: STARTER_DECKS[0].id };
+  if (setup.foeDeck !== "random" && !playable2(setup.foeDeck)) setup = { ...setup, foeDeck: "random" };
   const mine = deckOf(setup.deck);
   const theirs = deckOf(setup.foeDeck);
+  myDeckName = mine.name;
   foeDeckName = theirs.name;
   state = createGame({ seed, decks: [mine.cards, theirs.cards] });
   choosing = false;
@@ -10882,7 +11252,7 @@ function boot(nextSeed) {
   hits = {};
   armConcede = false;
   error = "";
-  note = "";
+  note2 = "";
   selected = null;
   fx2 = null;
   inspecting = null;
@@ -10890,6 +11260,7 @@ function boot(nextSeed) {
   scheduleComputer();
 }
 function activate(target2) {
+  var _a3;
   if (target2.dataset.go && lessonClick(target2.dataset.go, target2)) return;
   if (target2.dataset.go === "concede") {
     if (!armConcede) {
@@ -10908,6 +11279,34 @@ function activate(target2) {
   }
   if (target2.dataset.inspect) {
     inspecting = target2.dataset.inspect;
+    render();
+    return;
+  }
+  if (isBuilding()) {
+    const result = builderClick(target2);
+    if (result === "back") {
+      const id = closeBuilder();
+      if (id && playable2(CUSTOM + id)) setup = { ...setup, deck: CUSTOM + id };
+      if (!playable2(setup.deck)) setup = { ...setup, deck: STARTER_DECKS[0].id };
+      if (setup.foeDeck !== "random" && !playable2(setup.foeDeck)) setup = { ...setup, foeDeck: "random" };
+      saveSetup();
+      render();
+      return;
+    }
+    if (result === "play") {
+      const id = closeBuilder();
+      if (id) setup = { ...setup, deck: CUSTOM + id };
+      saveSetup();
+      boot(1 + Math.floor(Math.random() * 999999));
+      return;
+    }
+    if (result === "handled") {
+      render();
+      return;
+    }
+  }
+  if (target2.dataset.go === "b-new" || target2.dataset.bedit || target2.dataset.bcopy) {
+    openBuilder({ saved: target2.dataset.bedit, starter: target2.dataset.bcopy });
     render();
     return;
   }
@@ -10964,6 +11363,12 @@ function activate(target2) {
     const seen = view();
     if (actsOf(seen).some((a) => a.type === "march" && a.iid === iid)) {
       selected = selected === iid ? null : iid;
+      render();
+      return;
+    }
+    const cardId = (_a3 = seen.crews.find((c) => c.iid === iid)) == null ? void 0 : _a3.cardId;
+    if (cardId) {
+      inspecting = cardId;
       render();
     }
     return;
@@ -11022,7 +11427,19 @@ function activate(target2) {
     render();
   }
 }
-var HOT = "[data-act], [data-route], [data-pick], [data-bump], [data-go], [data-select], [data-crew], [data-inspect], [data-deck], [data-mode], [data-foe]";
+var HOT = "[data-act], [data-route], [data-pick], [data-bump], [data-go], [data-select], [data-crew], [data-inspect], [data-deck], [data-mode], [data-foe], [data-badd], [data-bdel], [data-bfilter], [data-bedit], [data-bcopy]";
+document.body.addEventListener("input", (event) => {
+  const target2 = event.target;
+  if (!(target2 instanceof HTMLInputElement) || !isBuilding()) return;
+  if (!builderInput(target2)) return;
+  const at = target2.selectionStart ?? target2.value.length;
+  render();
+  const box = cover.querySelector('[data-b="search"]');
+  if (box) {
+    box.focus();
+    box.setSelectionRange(at, at);
+  }
+});
 document.body.addEventListener("click", (event) => {
   const target2 = event.target instanceof Element ? event.target.closest(HOT) : null;
   if (target2 instanceof HTMLElement) activate(target2);
@@ -11061,8 +11478,21 @@ document.body.addEventListener("keydown", (event) => {
 });
 document.body.addEventListener("contextmenu", (event) => {
   var _a3, _b;
-  const el = event.target instanceof Element ? event.target.closest("[data-card], [data-crew]") : null;
+  const look = event.target instanceof Element ? event.target.closest("[data-look]") : null;
+  if (look instanceof HTMLElement && look.dataset.look) {
+    event.preventDefault();
+    inspecting = look.dataset.look;
+    render();
+    return;
+  }
+  const el = event.target instanceof Element ? event.target.closest("[data-inspect], [data-card], [data-crew]") : null;
   if (!(el instanceof HTMLElement)) return;
+  if (el.dataset.inspect) {
+    event.preventDefault();
+    inspecting = el.dataset.inspect;
+    render();
+    return;
+  }
   const iid = el.dataset.card ?? el.dataset.crew;
   const s = state;
   const cardId = ((_a3 = s.players[seat].hand.find((c) => c.iid === iid)) == null ? void 0 : _a3.cardId) ?? ((_b = s.crews.find((c) => c.iid === iid)) == null ? void 0 : _b.cardId);
@@ -11103,9 +11533,9 @@ var _a2;
   const text = JSON.stringify({ seed, actions });
   try {
     await navigator.clipboard.writeText(text);
-    note = "Replay copied to the clipboard.";
+    note2 = "Replay copied to the clipboard.";
   } catch {
-    note = text;
+    note2 = text;
   }
   render();
 });
