@@ -64,7 +64,7 @@ function signInGate(host) {
       host.hidden = false;
       host.innerHTML = `<section class="cover-card auth-card" style="--accent:#c9a44c">
         <div class="cover-ship" aria-hidden="true">\u2693</div>
-        <p class="kicker">Set 1 \xB7 First Landing</p>
+        <p class="kicker">First Landing</p>
         <h2>Meridian</h2>
         <div class="auth-tabs" role="tablist">
           <button type="button" role="tab" aria-selected="${tab === "signin"}" data-tab="signin">Sign in</button>
@@ -118,7 +118,7 @@ var root = document.getElementById("admin");
 var cover = document.getElementById("cover");
 var esc2 = (v) => v.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch] ?? ch);
 var day = (iso) => iso ? new Date(iso).toLocaleDateString(void 0, { month: "short", day: "numeric", year: "numeric" }) : "";
-var gameUrl = new URL("./", location.href).href;
+var gameUrl = `${location.origin}/meridian/`;
 var invites = [];
 var players = [];
 var fresh = null;
@@ -214,7 +214,7 @@ async function start() {
   let user = await currentUser().catch(() => null);
   if (!user) user = await signInGate(cover);
   if (!user.isAdmin) {
-    root.innerHTML = `<section class="panel"><p>Only the admin can see this page.</p><p><a href="./">Back to the game</a></p></section>`;
+    root.innerHTML = `<section class="panel"><p>Only the admin can see this page.</p><p><a href="/meridian/">Back to the game</a></p></section>`;
     return;
   }
   document.getElementById("who").textContent = user.name;

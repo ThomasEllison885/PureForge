@@ -9795,7 +9795,7 @@ function signInGate(host) {
       host.hidden = false;
       host.innerHTML = `<section class="cover-card auth-card" style="--accent:#c9a44c">
         <div class="cover-ship" aria-hidden="true">\u2693</div>
-        <p class="kicker">Set 1 \xB7 First Landing</p>
+        <p class="kicker">First Landing</p>
         <h2>Meridian</h2>
         <div class="auth-tabs" role="tablist">
           <button type="button" role="tab" aria-selected="${tab === "signin"}" data-tab="signin">Sign in</button>
@@ -10723,7 +10723,7 @@ function showAccount(user) {
     node.innerHTML = "";
     return;
   }
-  node.innerHTML = `<span class="who">${icon("ship")} ${esc2(user.name)}</span>${user.isAdmin ? `<a class="chip quiet" href="admin.html">Admin</a>` : ""}<button type="button" class="chip quiet" id="sign-out">Sign out</button>`;
+  node.innerHTML = `<span class="who">${icon("ship")} ${esc2(user.name)}</span>${user.isAdmin ? `<a class="chip quiet" href="/meridian/admin.html">Admin</a>` : ""}<button type="button" class="chip quiet" id="sign-out">Sign out</button>`;
   (_a3 = document.getElementById("sign-out")) == null ? void 0 : _a3.addEventListener("click", async () => {
     try {
       await signOut();
