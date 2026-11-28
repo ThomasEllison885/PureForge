@@ -9818,6 +9818,9 @@ function fallbackCard(card, accent) {
   if (card.type === "outpost") return CARD_SCENES.stockade(accent);
   return CARD_SCENES["plant-the-flag"](accent);
 }
+function hasPaintedArt(id) {
+  return Object.prototype.hasOwnProperty.call(define_ART_default, id);
+}
 function cardArt(card, accent) {
   var _a3;
   const painted = define_ART_default[card.id];
@@ -10686,17 +10689,31 @@ function inspectOverlay() {
 }
 var FACTION_NAME2 = Object.fromEntries(factions.map((f2) => [f2.id, f2.name]));
 var FACTION_PLAN = Object.fromEntries(factions.map((f2) => [f2.id, f2.plan]));
+function previewIds(deck) {
+  const unique = [...new Set(deck.cards)];
+  const painted = unique.filter((id) => hasPaintedArt(id));
+  const decksWith = (id) => STARTER_DECKS.filter((other2) => other2.cards.includes(id)).length;
+  const byRarity = (a, b) => decksWith(a) - decksWith(b) || unique.indexOf(a) - unique.indexOf(b);
+  const featured = deck.keyCards.filter((id) => painted.includes(id));
+  const others = painted.filter((id) => !featured.includes(id));
+  const faction = others.filter((id) => getCard(id).faction === deck.faction).sort(byRarity);
+  const shared = others.filter((id) => getCard(id).faction !== deck.faction).sort(byRarity);
+  const picked2 = [...featured, ...faction, ...shared];
+  for (const id of deck.keyCards) if (!picked2.includes(id)) picked2.push(id);
+  return picked2.slice(0, 3);
+}
 function deckPicker() {
   const tiles = STARTER_DECKS.map((deck) => {
     const on2 = setup.deck === deck.id;
-    const keys = deck.keyCards.map((id) => cardFace(getCard(id), { cls: "peek", attrs: `data-inspect="${id}" title="See ${esc2(getCard(id).name)} full size"` })).join("");
+    const shown = previewIds(deck);
+    const keys = shown.map((id) => cardFace(getCard(id), { cls: "peek", attrs: `data-inspect="${id}" title="See ${esc2(getCard(id).name)} full size"` })).join("");
     return `<div class="deck-tile ${on2 ? "on" : ""}" role="radio" aria-checked="${on2}" tabindex="0" data-deck="${deck.id}" style="--faction:${FACTION_COLOR[deck.faction]}">
       <div class="tile-band"><span class="tile-crest">${icon("compass")}</span>${esc2(FACTION_NAME2[deck.faction] ?? "")}</div>
       <h3>${esc2(deck.name)}</h3>
       <p class="tile-plan">${esc2(FACTION_PLAN[deck.faction] ?? "")}</p>
       <p class="tile-blurb">${esc2(deck.blurb)}</p>
       <div class="tile-keys">${keys}</div>
-      <p class="tile-names">${deck.keyCards.map((id) => esc2(getCard(id).name)).join(" \xB7 ")}</p>
+      <p class="tile-names">${shown.map((id) => esc2(getCard(id).name)).join(" \xB7 ")}</p>
       <span class="tile-check">${on2 ? "Your deck" : "Choose"}</span>
     </div>`;
   }).join("");
