@@ -9821,11 +9821,11 @@ function fallbackCard(card, accent) {
 function hasPaintedArt(id) {
   return Object.prototype.hasOwnProperty.call(define_ART_default, id);
 }
-function cardArt(card, accent) {
+function cardArt(card, accent, eager = false) {
   var _a3;
   const painted = define_ART_default[card.id];
   if (painted) {
-    return `<img class="art painted" src="/meridian/art/${painted}" alt="" loading="lazy" decoding="async">`;
+    return `<img class="art painted" src="/meridian/art/${painted}" alt="" loading="${eager ? "eager" : "lazy"}" decoding="async">`;
   }
   const scene = ((_a3 = CARD_SCENES[card.id]) == null ? void 0 : _a3.call(CARD_SCENES, accent)) ?? fallbackCard(card, accent);
   return `<svg class="art" viewBox="0 0 ${CW} ${CH}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(50 76) scale(1.28) translate(-50 -76)">${scene}</g></svg>`;
@@ -10638,8 +10638,12 @@ function accentOf(owner2) {
 }
 function rulesText(def) {
   const keys = def.keywords.map(cap2);
-  let body = def.text;
-  for (const key of keys) body = body.replace(new RegExp(`^${key}\\.?\\s*`), "");
+  let body = def.text.trim();
+  for (let guard = 0; guard < 8 && body; guard++) {
+    const hit = keys.find((key) => new RegExp(`^${key}\\b`, "i").test(body));
+    if (!hit) break;
+    body = body.replace(new RegExp(`^${hit}\\b\\.?`, "i"), "").replace(/^[\s,]+/, "").replace(/^and\s+/i, "");
+  }
   const keyLine = keys.length ? `<b class="kw" title="${esc2(def.keywords.map((k) => `${cap2(k)}: ${KEYWORD_HELP[k] ?? ""}`).join(" "))}">${esc2(keys.join(" \xB7 "))}</b>` : "";
   return `${keyLine}${body ? `<span>${esc2(body)}</span>` : ""}${def.flavor ? `<i>${esc2(def.flavor)}</i>` : ""}`;
 }
@@ -10663,7 +10667,7 @@ function cardFace(def, opts = {}) {
         <h3 class="card-name">${esc2(def.name)}</h3>
         <span class="seal" style="--faction:${FACTION_COLOR[def.faction]}" title="${def.faction === "basic" ? "Basic" : def.faction === "captains" ? "Free Captains" : cap2(def.faction)}">${icon("compass")}</span>
       </div>
-      <div class="card-art"${look}>${cardArt(def, accent)}</div>
+      <div class="card-art"${look}>${cardArt(def, accent, huge)}</div>
       <div class="type-line">${esc2(typeLine(def))}</div>
       <div class="text-box">${rulesText(def)}</div>
       ${stats}
@@ -11015,9 +11019,24 @@ function computeRoutes(seen) {
   }
 }
 function inspectNotes(def) {
-  const rows = def.keywords.map((key) => [cap2(key), KEYWORD_HELP[key] ?? ""]);
-  if (/\bSurveys?\b/.test(def.text)) rows.push(["Survey", KEYWORD_HELP.survey ?? ""]);
-  const body = rows.map(([name, help]) => `<p><b>${esc2(name)}.</b> ${esc2(help)}</p>`).join("");
+  const found = [];
+  const add2 = (key) => {
+    if (!KEYWORD_HELP[key] || found.includes(key)) return;
+    found.push(key);
+  };
+  for (const key of def.keywords) add2(key);
+  const inText = [
+    ["swift", /\bSwift\b/],
+    ["entrench", /\bEntrench\b/],
+    ["hardy", /\bHardy\b/],
+    ["raid", /\bRaid\b/],
+    ["scout", /\bScout\b/],
+    ["escort", /\bEscort\b/],
+    ["ambush", /\bAmbush\b/],
+    ["survey", /\bSurveys?\b/]
+  ];
+  for (const [key, pattern] of inText) if (pattern.test(def.text)) add2(key);
+  const body = found.map((key) => `<p><b>${esc2(cap2(key))}.</b> ${esc2(KEYWORD_HELP[key] ?? "")}</p>`).join("");
   return `${body}<p class="muted small">Click anywhere to close.</p>`;
 }
 function inspectOverlay() {

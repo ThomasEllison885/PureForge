@@ -227,6 +227,7 @@
     .card.mini { --card-w: 62px; }
     .card.tiny { --card-w: 40px; }
     .card.huge { --card-w: min(320px, 80vw); }
+    .card.huge .card-name { white-space: normal; overflow: visible; text-overflow: clip; line-height: 0.95; }
     .card.mini .text-box, .card.mini .type-line, .card.mini .card-foot, .card.tiny .text-box, .card.tiny .type-line, .card.tiny .card-foot { display: none; }
     .card.mini .card-inner, .card.tiny .card-inner { grid-template-rows: auto 1fr; }
     .card.tiny .card-head { padding: 3%; }
@@ -459,8 +460,9 @@
     .victory .brass { width: auto; }
     .inspect { position: fixed; inset: 0; z-index: 45; display: grid; place-items: center; background: rgba(4,8,12,0.82); backdrop-filter: blur(6px); padding: 16px; cursor: zoom-out; }
     .inspect-card { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: 720px; animation: land 0.35s ease-out; }
-    .inspect-keys { max-width: 280px; }
-    .inspect-keys p { margin: 0.4rem 0; }
+    .inspect-keys { max-width: 300px; text-align: left; line-height: 1.35; }
+    .inspect-keys p { margin: 0.45rem 0; }
+    .inspect-keys b { color: var(--brass-hi); }
 
     /* ---------- Sign-in ---------- */
     body:has(#cover:not([hidden]) .auth-card) header .tools > :not(.account) { visibility: hidden; }
@@ -718,6 +720,6 @@
       setTimeout(function () { fail("The game script took too long to start."); }, 8000);
     })();
   </script>
-  <script type="module" src="/meridian/table.js?v=40528a0722"></script>
+  <script type="module" src="/meridian/table.js?v=876fc522e8"></script>
 </body>
 </html>
