@@ -4,6 +4,9 @@ var __export = (target2, all) => {
     __defProp(target2, name, { get: all[name], enumerable: true });
 };
 
+// <define:__ART__>
+var define_ART_default = { deckhand: "deckhand.jpg?v=de29039db0", "dispatch-rider": "dispatch-rider.jpg?v=faa4db60aa", "field-surgeon": "field-surgeon.jpg?v=6235783567", "forced-march": "forced-march.jpg?v=044ae8257b", "hired-guide": "hired-guide.jpg?v=e77d8e3e17", "musket-volley": "musket-volley.jpg?v=0f10a33733", musketeer: "musketeer.jpg?v=fdc9d967e8", "ox-cart-teamsters": "ox-cart-teamsters.jpg?v=f92e3d00bd", pathfinder: "pathfinder.jpg?v=baa8f9a10d", pikeman: "pikeman.jpg?v=fae8db9c96", "plant-the-flag": "plant-the-flag.jpg?v=8f47403c1e", "rally-the-banners": "rally-the-banners.jpg?v=173615c7e0", "salted-provisions": "salted-provisions.jpg?v=0266976910", stockade: "stockade.jpg?v=940b70ca0d", "veteran-marine": "veteran-marine.jpg?v=a05b5262e6" };
+
 // packages/cards/src/basics.ts
 var BASICS = [
   {
@@ -35,7 +38,8 @@ var BASICS = [
     endurance: 2,
     keywords: [],
     abilities: [],
-    text: ""
+    text: "",
+    flavor: "One shot, then the butt of the gun."
   },
   {
     id: "pikeman",
@@ -50,7 +54,8 @@ var BASICS = [
     endurance: 3,
     keywords: ["entrench"],
     abilities: [],
-    text: "Entrench"
+    text: "Entrench",
+    flavor: "The point goes in and stays."
   },
   {
     id: "dispatch-rider",
@@ -65,7 +70,8 @@ var BASICS = [
     endurance: 1,
     keywords: ["swift"],
     abilities: [],
-    text: "Swift"
+    text: "Swift",
+    flavor: "Dust, a sealed letter, and no time to explain."
   },
   {
     id: "pathfinder",
@@ -80,7 +86,8 @@ var BASICS = [
     endurance: 2,
     keywords: ["scout"],
     abilities: [],
-    text: "Scout"
+    text: "Scout",
+    flavor: "He marks the trail with a nick in the bark."
   },
   {
     id: "ox-cart-teamsters",
@@ -95,7 +102,8 @@ var BASICS = [
     endurance: 3,
     keywords: [],
     abilities: [{ on: "onDeploy", effects: [{ do: "stowFromDeck", amount: 1 }] }],
-    text: "When you deploy Ox-Cart Teamsters, put the top card of your deck into your Stores."
+    text: "When you deploy Ox-Cart Teamsters, put the top card of your deck into your Stores.",
+    flavor: "Slow as the ox, and just as hard to argue with."
   },
   {
     id: "hired-guide",
@@ -110,7 +118,8 @@ var BASICS = [
     endurance: 2,
     keywords: [],
     abilities: [{ on: "onDeploy", effects: [{ do: "survey", n: 1 }] }],
-    text: "When you deploy Hired Guide, Survey 1."
+    text: "When you deploy Hired Guide, Survey 1.",
+    flavor: "He'll take you there. He won't say why he left."
   },
   {
     id: "veteran-marine",
@@ -125,7 +134,8 @@ var BASICS = [
     endurance: 4,
     keywords: [],
     abilities: [],
-    text: ""
+    text: "",
+    flavor: "Salt in the beard and a hole in the hat."
   },
   {
     id: "field-surgeon",
@@ -140,7 +150,8 @@ var BASICS = [
     endurance: 3,
     keywords: [],
     abilities: [{ on: "static", aura: { aura: "keyword", keyword: "hardy", scope: "otherFriendlyHere" } }],
-    text: "Your other crews in this Region have Hardy."
+    text: "Your other crews in this Region have Hardy.",
+    flavor: "Needle, rum, and a hand that does not shake."
   },
   {
     id: "forced-march",
@@ -153,7 +164,8 @@ var BASICS = [
     cost: { supply: 1, goods: [] },
     keywords: [],
     abilities: [{ on: "onPlay", effects: [{ do: "extraMarch", target: { t: "chosenCrew", filter: { owner: "you", where: "anywhere" } } }] }],
-    text: "Target crew of yours may March again this turn."
+    text: "Target crew of yours may March again this turn.",
+    flavor: "The drum does not get tired. The men do."
   },
   {
     id: "salted-provisions",
@@ -166,7 +178,8 @@ var BASICS = [
     cost: { supply: 1, goods: [] },
     keywords: [],
     abilities: [{ on: "onPlay", effects: [{ do: "draw", amount: 1 }] }],
-    text: "Draw a card."
+    text: "Draw a card.",
+    flavor: "Pork, biscuit, and another week alive."
   },
   {
     id: "rally-the-banners",
@@ -181,7 +194,8 @@ var BASICS = [
     abilities: [
       { on: "onPlay", effects: [{ do: "modifyStats", might: 1, until: "round", target: { t: "crewsInChosenRegion", owner: "you", region: { yourCrewThere: true } } }] }
     ],
-    text: "Ambush. Your crews in one Region get +1 Might until end of round."
+    text: "Ambush. Your crews in one Region get +1 Might until end of round.",
+    flavor: "The colors go up. So do the men."
   },
   {
     id: "musket-volley",
@@ -194,7 +208,8 @@ var BASICS = [
     cost: { supply: 2, goods: [] },
     keywords: ["ambush"],
     abilities: [{ on: "onPlay", effects: [{ do: "damage", amount: 2, target: { t: "chosenCrew", filter: { owner: "any", where: "contested" } } }] }],
-    text: "Ambush. Deal 2 damage to a crew in a Region where both players have crews."
+    text: "Ambush. Deal 2 damage to a crew in a Region where both players have crews.",
+    flavor: "Wait for the white of the surf, then fire."
   },
   {
     id: "stockade",
@@ -207,7 +222,8 @@ var BASICS = [
     cost: { supply: 2, goods: ["timber"] },
     keywords: [],
     abilities: [{ on: "static", aura: { aura: "keyword", keyword: "entrench", scope: "friendlyHere" } }],
-    text: "Your crews here have Entrench."
+    text: "Your crews here have Entrench.",
+    flavor: "Logs, spikes, and a gate that shuts from the inside."
   },
   {
     id: "plant-the-flag",
@@ -220,7 +236,8 @@ var BASICS = [
     cost: { supply: 1, goods: [] },
     keywords: [],
     abilities: [{ on: "atClaim", if: { if: "controlAtLeast", n: 3 }, effects: [{ do: "gainRenown", amount: 3 }] }],
-    text: "At Claim, if you control 3 or more Regions, gain 3 Renown."
+    text: "At Claim, if you control 3 or more Regions, gain 3 Renown.",
+    flavor: "The cloth is cheap. The ground under it is not."
   }
 ];
 
@@ -5198,7 +5215,8 @@ var specs = [
     type: "order",
     cost: 1,
     ab: [on("onPlay", fx.survey(2))],
-    text: "Survey 2."
+    text: "Survey 2.",
+    flavor: "Two coasts named before the kettle boils."
   },
   {
     n: 68,
@@ -5246,7 +5264,8 @@ var specs = [
     cost: 2,
     m: 2,
     e: 2,
-    ab: [on("landing", fx.draw(1))]
+    ab: [on("landing", fx.draw(1))],
+    flavor: "Oars in, boots wet, a name for the chart."
   },
   {
     n: 72,
@@ -5272,14 +5291,26 @@ var specs = [
     ab: [on("onDeploy", fx.march(tgt.yours("anywhere")))],
     flavor: "She knows every sandbar by its first name."
   },
-  { n: 74, name: "Telescope Watch", r: "C", type: "crew", sub: ["scout"], cost: 2, m: 1, e: 3, kw: ["scout", "hardy"] },
+  {
+    n: 74,
+    name: "Telescope Watch",
+    r: "C",
+    type: "crew",
+    sub: ["scout"],
+    cost: 2,
+    m: 1,
+    e: 3,
+    kw: ["scout", "hardy"],
+    flavor: "He sees the squall coming, and he stays."
+  },
   {
     n: 75,
     name: "Fair Winds",
     r: "C",
     type: "order",
     cost: 1,
-    ab: [on("onPlay", fx.march(tgt.yours("anywhere")), fx.draw(1))]
+    ab: [on("onPlay", fx.march(tgt.yours("anywhere")), fx.draw(1))],
+    flavor: "A kind breeze, and a reason to spend it."
   },
   {
     n: 76,
@@ -5297,7 +5328,8 @@ var specs = [
     type: "order",
     cost: 1,
     kw: ["ambush"],
-    ab: [on("onPlay", fx.stats(0, 2, "round", tgt.inRegion("you", { yourCrewThere: true })))]
+    ab: [on("onPlay", fx.stats(0, 2, "round", tgt.inRegion("you", { yourCrewThere: true })))],
+    flavor: "The guns are run out. That is the whole warning."
   },
   {
     n: 78,
@@ -5314,7 +5346,8 @@ var specs = [
     r: "C",
     type: "outpost",
     cost: 1,
-    ab: [keywordAura("scout", "friendlyHere"), on("onDeploy", fx.draw(1))]
+    ab: [keywordAura("scout", "friendlyHere"), on("onDeploy", fx.draw(1))],
+    flavor: "Flags by day, a lamp by night."
   },
   {
     n: 80,
@@ -5333,7 +5366,8 @@ var specs = [
     type: "venture",
     cost: 2,
     ab: [onIf("atClaim", cond.spread(3), fx.renown(3))],
-    text: "At Claim, if you have crews in 3 different Regions, gain 3 Renown."
+    text: "At Claim, if you have crews in 3 different Regions, gain 3 Renown.",
+    flavor: "Three camps, one notebook, and nobody lost yet."
   },
   {
     n: 82,
@@ -5359,7 +5393,8 @@ var specs = [
     e: 2,
     kw: ["swift"],
     ab: [statAura(0, 2, "self", { if: cond.ally("castavar") })],
-    pair: "castavar"
+    pair: "castavar",
+    flavor: "Admiralty coats, and Castavari nerves."
   },
   {
     n: 84,
@@ -5385,7 +5420,8 @@ var specs = [
     e: 1,
     kw: ["swift", "scout"],
     ab: [statAura(1, 0, "self", { if: cond.ally("captains") })],
-    pair: "captains"
+    pair: "captains",
+    flavor: "An Admiralty glass, and a wink for the Shoals."
   },
   {
     n: 86,
@@ -5394,7 +5430,8 @@ var specs = [
     type: "order",
     cost: 1,
     ab: [on("onPlay", fx.draw(1)), onIf("onPlay", cond.ally("captains"), fx.take(1))],
-    pair: "captains"
+    pair: "captains",
+    flavor: "The map they file, and the map they sail."
   },
   {
     n: 87,
@@ -5428,7 +5465,8 @@ var specs = [
     type: "order",
     cost: 2,
     kw: ["ambush"],
-    ab: [on("onPlay", fx.harbor(tgt.yours("contested")), fx.draw(1))]
+    ab: [on("onPlay", fx.harbor(tgt.yours("contested")), fx.draw(1))],
+    flavor: "The fight can wait. The tide will not."
   },
   /* ----- Rares ----- */
   {
@@ -5439,7 +5477,8 @@ var specs = [
     cost: 3,
     goods: ["timber"],
     ab: [on("startOfTurn", fx.choose([fx.survey(1)], [fx.draw(1)]))],
-    text: "At the start of your turn, Survey 1 or draw a card."
+    text: "At the start of your turn, Survey 1 or draw a card.",
+    flavor: "A dome, a lens, and time enough to choose."
   },
   {
     n: 91,
@@ -5452,7 +5491,8 @@ var specs = [
     e: 3,
     kw: ["scout"],
     ab: [onIf("landing", cond.ally("hollen"), fx.stow(2))],
-    pair: "hollen"
+    pair: "hollen",
+    flavor: "Shoals, soundings, and a bill for the Concern."
   },
   {
     n: 92,
@@ -5481,7 +5521,8 @@ var specs = [
     r: "R",
     type: "order",
     cost: 2,
-    ab: [on("onPlay", fx.march(tgt.inRegion("you", { yourCrewThere: true })))]
+    ab: [on("onPlay", fx.march(tgt.inRegion("you", { yourCrewThere: true })))],
+    flavor: "Every sheet up, and the coast coming on fast."
   },
   /* ----- Legendaries ----- */
   {
@@ -5548,7 +5589,8 @@ var specs2 = [
     cost: 1,
     kw: ["ambush"],
     ab: [on("onPlay", fx.harbor(tgt.yours("contested")))],
-    text: "Ambush. Return one of your crews in a Clash to your Harbor."
+    text: "Ambush. Return one of your crews in a Clash to your Harbor.",
+    flavor: "The anchor stays. We do not."
   },
   {
     n: 100,
@@ -5575,7 +5617,18 @@ var specs2 = [
     kw: ["raid"],
     flavor: "They'll steal the nails out of your stockade."
   },
-  { n: 102, name: "Cutlass Crew", r: "C", type: "crew", sub: ["rogue", "sailor"], cost: 2, m: 3, e: 1, kw: ["raid"] },
+  {
+    n: 102,
+    name: "Cutlass Crew",
+    r: "C",
+    type: "crew",
+    sub: ["rogue", "sailor"],
+    cost: 2,
+    m: 3,
+    e: 1,
+    kw: ["raid"],
+    flavor: "Short blades. Shorter tempers."
+  },
   {
     n: 103,
     name: "Smuggler Sloop Crew",
@@ -5607,7 +5660,8 @@ var specs2 = [
     type: "order",
     cost: 2,
     kw: ["ambush"],
-    ab: [on("onPlay", fx.damage(1, tgt.all("opponent", "contested")))]
+    ab: [on("onPlay", fx.damage(1, tgt.all("opponent", "contested")))],
+    flavor: "A handful of iron, and the whole deck ducks."
   },
   {
     n: 106,
@@ -5625,7 +5679,8 @@ var specs2 = [
     type: "order",
     cost: 1,
     kw: ["ambush"],
-    ab: [on("onPlay", fx.damage(1, tgt.enemy("contested")))]
+    ab: [on("onPlay", fx.damage(1, tgt.enemy("contested")))],
+    flavor: "Close enough to smell the match."
   },
   {
     n: 108,
@@ -5690,7 +5745,8 @@ var specs2 = [
     cost: 2,
     goods: ["gold"],
     ab: [on("onRaid", fx.draw(1))],
-    text: "Whenever you take a card with Raid, draw a card."
+    text: "Whenever you take a card with Raid, draw a card.",
+    flavor: "No stall, no scales, no questions."
   },
   {
     n: 114,
@@ -5699,7 +5755,8 @@ var specs2 = [
     type: "venture",
     cost: 1,
     ab: [onIf("atClaim", cond.taken(3), fx.renown(4))],
-    text: "At Claim, if you have taken 3 or more cards from your opponent's Stores this game, gain 4 Renown."
+    text: "At Claim, if you have taken 3 or more cards from your opponent's Stores this game, gain 4 Renown.",
+    flavor: "Signed in rum. Kept, more or less."
   },
   {
     n: 115,
@@ -5726,7 +5783,8 @@ var specs2 = [
     e: 2,
     kw: ["swift"],
     ab: [onIf("landing", cond.ally("hollen"), fx.stow(2))],
-    pair: "hollen"
+    pair: "hollen",
+    flavor: "Hollen crates. Shoals oars. No paperwork."
   },
   {
     n: 117,
@@ -5774,9 +5832,21 @@ var specs2 = [
     type: "order",
     cost: 2,
     kw: ["ambush"],
-    ab: [on("onPlay", fx.harbor(tgt.enemy("contested")))]
+    ab: [on("onPlay", fx.harbor(tgt.enemy("contested")))],
+    flavor: "The vote was short. The captain swam."
   },
-  { n: 121, name: "Sea Wolf", r: "U", type: "crew", sub: ["rogue", "sailor"], cost: 4, m: 4, e: 3, kw: ["swift", "raid"] },
+  {
+    n: 121,
+    name: "Sea Wolf",
+    r: "U",
+    type: "crew",
+    sub: ["rogue", "sailor"],
+    cost: 4,
+    m: 4,
+    e: 3,
+    kw: ["swift", "raid"],
+    flavor: "Teeth, canvas, and a flag that is not hers."
+  },
   /* ----- Rares ----- */
   {
     n: 122,
@@ -5799,7 +5869,8 @@ var specs2 = [
     type: "order",
     cost: 2,
     ab: [on("onPlay", fx.march(tgt.inRegion("you", { yourCrewThere: true }))), onIf("onPlay", cond.ally("aldmoor"), fx.draw(2))],
-    pair: "aldmoor"
+    pair: "aldmoor",
+    flavor: "You hear the guns. You do not see the ships."
   },
   {
     n: 124,
@@ -5810,7 +5881,8 @@ var specs2 = [
     cost: 4,
     m: 4,
     e: 4,
-    ab: [statAura(1, 0, "otherFriendlyHere", { subtype: "rogue" })]
+    ab: [statAura(1, 0, "otherFriendlyHere", { subtype: "rogue" })],
+    flavor: "Her rogues bite harder when she is watching."
   },
   {
     n: 125,
@@ -5819,7 +5891,8 @@ var specs2 = [
     type: "order",
     cost: 3,
     kw: ["ambush"],
-    ab: [on("onPlay", fx.damage(2, tgt.enemy("contested")), fx.take(1))]
+    ab: [on("onPlay", fx.damage(2, tgt.enemy("contested")), fx.take(1))],
+    flavor: "No moon, a quiet oar, and a sack for the silver."
   },
   {
     n: 126,
@@ -5895,7 +5968,8 @@ var specs3 = [
     cost: 1,
     kw: ["ambush"],
     ab: [on("onPlay", fx.stats(0, 2, "round", tgt.inRegion("you", { controller: "you", yourCrewThere: true })))],
-    text: "Ambush. Your crews in a Region you control get +2 Endurance until end of round."
+    text: "Ambush. Your crews in a Region you control get +2 Endurance until end of round.",
+    flavor: "Shields up. Nobody steps back."
   },
   {
     n: 4,
@@ -5977,7 +6051,8 @@ var specs3 = [
     type: "order",
     cost: 2,
     kw: ["ambush"],
-    ab: [on("onPlay", fx.stats(1, 1, "round", tgt.inRegion("you", { controller: "you", yourCrewThere: true })))]
+    ab: [on("onPlay", fx.stats(1, 1, "round", tgt.inRegion("you", { controller: "you", yourCrewThere: true })))],
+    flavor: "Oak, iron, and shoulders touching."
   },
   {
     n: 11,
@@ -5994,7 +6069,8 @@ var specs3 = [
     r: "C",
     type: "order",
     cost: 3,
-    ab: [on("onPlay", fx.stats(2, 0, "round", tgt.inRegion("you", { controller: "you", yourCrewThere: true })))]
+    ab: [on("onPlay", fx.stats(2, 0, "round", tgt.inRegion("you", { controller: "you", yourCrewThere: true })))],
+    flavor: "The horn sounds. The hill answers."
   },
   {
     n: 13,
@@ -6050,7 +6126,8 @@ var specs3 = [
     m: 3,
     e: 3,
     ab: [statAura(1, 0, "otherFriendlyHere", { subtype: "soldier" })],
-    text: "Your other Soldiers in this Region get +1 Might."
+    text: "Your other Soldiers in this Region get +1 Might.",
+    flavor: "He points, and the square moves."
   },
   {
     n: 18,
@@ -6059,7 +6136,8 @@ var specs3 = [
     type: "venture",
     cost: 2,
     ab: [onIf("atClaim", cond.outposts(2), fx.renown(4))],
-    text: "At Claim, if you control 2 Regions that each have your Outpost, gain 4 Renown."
+    text: "At Claim, if you control 2 Regions that each have your Outpost, gain 4 Renown.",
+    flavor: "Two forts, one seal, and the coast answers to the Crown."
   },
   {
     n: 19,
@@ -6109,7 +6187,8 @@ var specs3 = [
     type: "order",
     cost: 2,
     ab: [on("onPlay", fx.stats(2, 0, "round", tgt.inRegion("you", { controller: "notYou", yourCrewThere: true })))],
-    pair: "captains"
+    pair: "captains",
+    flavor: "Through the gap, before they can shut it."
   },
   {
     n: 23,
@@ -6155,7 +6234,8 @@ var specs3 = [
     cost: 3,
     goods: ["timber"],
     ab: [onIf("atClaim", cond.here(), fx.renown(1))],
-    text: "At Claim, if you control this Region, gain 1 Renown."
+    text: "At Claim, if you control this Region, gain 1 Renown.",
+    flavor: "Stone that pays rent to the king."
   },
   {
     n: 27,
@@ -6189,7 +6269,8 @@ var specs3 = [
     type: "order",
     cost: 2,
     kw: ["ambush"],
-    ab: [on("onPlay", fx.stats(2, 2, "round", tgt.inRegion("you", { controller: "you", yourCrewThere: true })))]
+    ab: [on("onPlay", fx.stats(2, 2, "round", tgt.inRegion("you", { controller: "you", yourCrewThere: true })))],
+    flavor: "They do not break, and they do not hurry."
   },
   {
     n: 30,
@@ -6222,7 +6303,8 @@ var specs3 = [
     cost: 4,
     goods: ["gold"],
     ab: [hold(3)],
-    text: "You can't lose control of this Region unless your opponent has at least 3 more Might than you."
+    text: "You can't lose control of this Region unless your opponent has at least 3 more Might than you.",
+    flavor: "Leave this ground, and you leave it to him."
   }
 ];
 var CASTAVAR = makeSet("castavar", specs3);
@@ -6240,7 +6322,8 @@ var specs4 = [
     m: 1,
     e: 2,
     ab: [onIf("atClaim", cond.hereGood(), fx.stow(1))],
-    text: "At Claim, if you control this Region and it produces a Good, put the top card of your deck into your Stores."
+    text: "At Claim, if you control this Region and it produces a Good, put the top card of your deck into your Stores.",
+    flavor: "He weighs the spice before he weighs the welcome."
   },
   {
     n: 34,
@@ -6262,7 +6345,8 @@ var specs4 = [
     type: "outpost",
     cost: 2,
     ab: [on("onDeploy", fx.stow(1))],
-    text: "When built, put the top card of your deck into your Stores."
+    text: "When built, put the top card of your deck into your Stores.",
+    flavor: "A roof, a scale, and a lock with two keys."
   },
   {
     n: 36,
@@ -6354,7 +6438,8 @@ var specs4 = [
     r: "C",
     type: "order",
     cost: 2,
-    ab: [on("onPlay", fx.stow(2))]
+    ab: [on("onPlay", fx.stow(2))],
+    flavor: "Count it twice. Bill them for both."
   },
   {
     n: 44,
@@ -6362,7 +6447,8 @@ var specs4 = [
     r: "C",
     type: "order",
     cost: 1,
-    ab: [on("onPlay", fx.draw(1), fx.extraStow(1))]
+    ab: [on("onPlay", fx.draw(1), fx.extraStow(1))],
+    flavor: "Banners, bargains, and a hand in every purse."
   },
   {
     n: 45,
@@ -6371,7 +6457,8 @@ var specs4 = [
     type: "order",
     cost: 1,
     kw: ["ambush"],
-    ab: [on("onPlay", fx.stats(1, 0, "round", tgt.inRegion("you", { controller: "you", yourCrewThere: true })))]
+    ab: [on("onPlay", fx.stats(1, 0, "round", tgt.inRegion("you", { controller: "you", yourCrewThere: true })))],
+    flavor: "Courage, written on the invoice."
   },
   {
     n: 46,
@@ -6414,7 +6501,8 @@ var specs4 = [
     cost: 3,
     goods: ["spice"],
     ab: [tax(1)],
-    text: "Your opponent must pay 1 Supply for each crew that enters this Region."
+    text: "Your opponent must pay 1 Supply for each crew that enters this Region.",
+    flavor: "The road is open. The gate is not."
   },
   {
     n: 50,
@@ -6422,7 +6510,8 @@ var specs4 = [
     r: "U",
     type: "venture",
     cost: 2,
-    ab: [onIf("atClaim", cond.goods(3), fx.renown(3), fx.draw(2))]
+    ab: [onIf("atClaim", cond.goods(3), fx.renown(3), fx.draw(2))],
+    flavor: "The board meets. The crews hear about it later."
   },
   {
     n: 51,
@@ -6471,7 +6560,8 @@ var specs4 = [
     type: "venture",
     cost: 3,
     ab: [onIf("atClaim", cond.faceUp(4), fx.renown(3))],
-    pair: "aldmoor"
+    pair: "aldmoor",
+    flavor: "A hundred purses, for one look past the horizon."
   },
   {
     n: 55,
@@ -6497,7 +6587,8 @@ var specs4 = [
     m: 2,
     e: 4,
     kw: ["hardy"],
-    ab: [onIf("atClaim", cond.hereGood(), fx.draw(1))]
+    ab: [onIf("atClaim", cond.hereGood(), fx.draw(1))],
+    flavor: "The spice moves when he says it moves."
   },
   {
     n: 57,
@@ -6517,7 +6608,8 @@ var specs4 = [
     type: "order",
     cost: 4,
     goods: ["gold"],
-    ab: [on("onPlay", fx.takeControl({ noEnemyOutpost: true, opponentMightAtMost: 2 }))]
+    ab: [on("onPlay", fx.takeControl({ noEnemyOutpost: true, opponentMightAtMost: 2 }))],
+    flavor: "He bought the town. The town found out at supper."
   },
   {
     n: 59,
@@ -6567,7 +6659,8 @@ var specs4 = [
     goods: ["spice"],
     m: 2,
     e: 3,
-    ab: [onIf("atClaim", cond.goods(3), fx.renown(2))]
+    ab: [onIf("atClaim", cond.goods(3), fx.renown(2))],
+    flavor: "Three holds of spice, and a chair that never creaks."
   },
   /* ----- Legendaries ----- */
   {
@@ -6624,7 +6717,18 @@ var specs5 = [
     text: "Landing: put the top card of your deck into your Stores.",
     flavor: "They lost the ship. They kept the biscuits."
   },
-  { n: 131, name: "Hired Musket", r: "C", type: "crew", sub: ["mercenary"], cost: 2, m: 2, e: 2, kw: ["swift"] },
+  {
+    n: 131,
+    name: "Hired Musket",
+    r: "C",
+    type: "crew",
+    sub: ["mercenary"],
+    cost: 2,
+    m: 2,
+    e: 2,
+    kw: ["swift"],
+    flavor: "Point him, pay him, and hope he stays pointed."
+  },
   {
     n: 132,
     name: "Frontier Woodsmen",
@@ -6644,7 +6748,8 @@ var specs5 = [
     type: "order",
     cost: 1,
     kw: ["ambush"],
-    ab: [on("onPlay", fx.stats(0, 3, "round", tgt.yours("contested")))]
+    ab: [on("onPlay", fx.stats(0, 3, "round", tgt.yours("contested")))],
+    flavor: "No one runs. There is nowhere left to run."
   },
   {
     n: 134,
@@ -6666,8 +6771,30 @@ var specs5 = [
     text: "Draw 2 cards.",
     flavor: "News of a world that already feels very far away."
   },
-  { n: 136, name: "Sellsword Captain", r: "U", type: "crew", sub: ["mercenary", "officer"], cost: 3, m: 3, e: 3, kw: ["escort", "hardy"] },
-  { n: 137, name: "Mercenary Raiders", r: "U", type: "crew", sub: ["mercenary", "rogue"], cost: 3, m: 3, e: 2, kw: ["swift", "raid"] },
+  {
+    n: 136,
+    name: "Sellsword Captain",
+    r: "U",
+    type: "crew",
+    sub: ["mercenary", "officer"],
+    cost: 3,
+    m: 3,
+    e: 3,
+    kw: ["escort", "hardy"],
+    flavor: "The sword is yours until the purse goes light."
+  },
+  {
+    n: 137,
+    name: "Mercenary Raiders",
+    r: "U",
+    type: "crew",
+    sub: ["mercenary", "rogue"],
+    cost: 3,
+    m: 3,
+    e: 2,
+    kw: ["swift", "raid"],
+    flavor: "In by the goat path. Out with the payroll."
+  },
   /* ----- Rares ----- */
   {
     n: 138,
@@ -6675,7 +6802,8 @@ var specs5 = [
     r: "R",
     type: "order",
     cost: 2,
-    ab: [on("onPlay", fx.survey(2), fx.draw(1))]
+    ab: [on("onPlay", fx.survey(2), fx.draw(1))],
+    flavor: "The guild drew it. Looking is not the same as owning it."
   },
   {
     n: 139,
@@ -9692,6 +9820,10 @@ function fallbackCard(card, accent) {
 }
 function cardArt(card, accent) {
   var _a3;
+  const painted = define_ART_default[card.id];
+  if (painted) {
+    return `<img class="art painted" src="/meridian/art/${painted}" alt="" loading="lazy" decoding="async">`;
+  }
   const scene = ((_a3 = CARD_SCENES[card.id]) == null ? void 0 : _a3.call(CARD_SCENES, accent)) ?? fallbackCard(card, accent);
   return `<svg class="art" viewBox="0 0 ${CW} ${CH}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(50 76) scale(1.28) translate(-50 -76)">${scene}</g></svg>`;
 }
@@ -9971,6 +10103,204 @@ var KEYWORD_HELP = {
   escort: "Enemy Orders can't target your other crews here.",
   ambush: "Can also be played during an Ambush window at Claim."
 };
+var LESSON_SEEN_KEY = "meridian.lessonSeen";
+var COACH_KEY = "meridian.coach";
+function readFlag(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    if (value === "1") return true;
+    if (value === "0") return false;
+    return fallback;
+  } catch {
+    return fallback;
+  }
+}
+function writeFlag(key, on2) {
+  try {
+    localStorage.setItem(key, on2 ? "1" : "0");
+  } catch {
+  }
+}
+var lessonOpen = false;
+var lessonPage = 0;
+var coachOn = readFlag(COACH_KEY, true);
+var LESSON = [
+  {
+    kicker: "The point",
+    title: "Fifteen Renown wins",
+    body: `<p>You and one opponent share five Regions. <b>Renown</b> is the score, on the track beside the map.</p>
+      <p>You do not score it while you are playing cards. You score it at <b>Claim</b>, after both captains have taken a turn.</p>
+      <p>At Claim, if either captain has 15 Renown or more, the one who is ahead wins. Ahead means more Renown. If Renown is tied, more Regions, then more finished Ventures.</p>
+      <p>If round 12 ends and nobody has 15, the one ahead wins the same way. A complete tie plays one more round. A second complete tie is a draw.</p>
+      <p>Reaching 15 in the middle of a turn does not end the voyage. The check waits for Claim.</p>`
+  },
+  {
+    kicker: "The table",
+    title: "What you are looking at",
+    body: `<p>The five Regions sit in a row. They start face down, labeled Coast 1 through Coast 5. March a crew in and that coast is revealed.</p>
+      <p>Your hand is the fan along the bottom. Only you see those cards. The other captain sees how many you hold, not which ones.</p>
+      <p><b>Stores</b> is the pile you set aside as Supply. The large number is how many of those cards are ready. The number after the slash is how many cards are in the pile.</p>
+      <p><b>Harbor</b> sits with your Stores. Crews there are safe. Fights happen in Regions, never in Harbor.</p>
+      <p>You have two <b>Venture</b> slots. The helm on the right names the round, who has initiative, and the next thing to do.</p>`
+  },
+  {
+    kicker: "A turn",
+    title: "What you can do",
+    body: `<p>Your turn begins on its own. Every card in Stores becomes ready, and you draw one card. In round 1, the captain who goes first skips that draw.</p>
+      <p>Then you may do these in any order:</p>
+      <ol>
+        <li><b>Stow</b> one card from your hand into Stores. It is ready Supply immediately. A card can let you Stow again.</li>
+        <li><b>Play</b> a card by spending ready Supply. The coin on the card is the cost. Glowing places are the legal ones.</li>
+        <li><b>March</b> each crew that is already on the table, once.</li>
+        <li><b>End turn</b> when you are finished. If you still hold more than 8 cards, discard down to 8. You discard exactly the extra cards.</li>
+      </ol>
+      <p>Supply you do not spend stays ready until your next turn, Claim included.</p>`
+  },
+  {
+    kicker: "Paying",
+    title: "Supply and Goods",
+    body: `<p><b>Supply</b> is not a token you collect. Each ready card in Stores is 1 Supply. Paying a cost exhausts that many cards. They stay in Stores and wake up at the start of your next turn.</p>
+      <p>There is no limit to how big Stores can get. You Stow once on each of your turns, unless a card says you may Stow more.</p>
+      <p>A gold, timber, or spice mark is a <b>Good</b>. It is a requirement, not a payment. You meet it by controlling a face-up Region that produces that Good. One such Region covers every card that asks for it. You do not spend the Good.</p>
+      <p>An Order is played, does what it says, and goes to your discard. A crew, an Outpost, or a Venture stays on the table.</p>`
+  },
+  {
+    kicker: "Crews",
+    title: "Deploy and March",
+    body: `<p><b>Might</b> is how hard a crew fights. <b>Endurance</b> is how much damage it can take before it falls. Both numbers are printed on the card.</p>
+      <p>Deploy a crew to your Harbor, or to a face-up Region you already control. Pay its Supply as you play it. A crew you just deployed cannot March until your next turn, unless it is Swift.</p>
+      <p>From Harbor, March onto a coast. From a coast, March to a neighboring coast, or back to Harbor. Marching into a face-down coast reveals it. Some Regions, once revealed, cannot be entered from Harbor. You can still March in from a neighbor, or deploy there if you control them.</p>
+      <p>A Region holds up to 5 of your crews. Its own text can change Marching, deploying, and that cap. Read the coast when it flips.</p>
+      <p>An Outpost is built on a face-up Region you control, where one of your crews already stands, and only where no Outpost is yet. Lose the Region and that Outpost is razed.</p>`
+  },
+  {
+    kicker: "The round",
+    title: "Claim",
+    body: `<p>A round is the captain with initiative, then the other captain, then <b>Claim</b>. The compass in the helm shows who has initiative. After Claim, initiative passes and the next round starts.</p>
+      <p>Claim runs in this order, and it stops only when you have a choice:</p>
+      <ol>
+        <li>Hazards on face-up Regions deal their damage. That damage can knock a crew out before anyone fights.</li>
+        <li>A Clash in each Region where both of you have crews. Ambush, then the strike.</li>
+        <li>Control. Only your crews there, and you take it. Both sides still there, and the higher Might takes it. A tie, or nobody there, leaves control as it was. Entrench does not count toward this Might.</li>
+        <li>Every face-up Region you control scores its Renown. This happens every Claim, not just the first time.</li>
+        <li>Cards that say At Claim do what they say. A Venture whose condition is true finishes, does what it says, and leaves its slot.</li>
+        <li>The game checks for a winner.</li>
+      </ol>
+      <p>A Region\u2019s own text can override who keeps it. Read it when the coast flips.</p>`
+  },
+  {
+    kicker: "Fights",
+    title: "Clash and Ambush",
+    body: `<p>A Clash happens only in a Region where both captains have at least one crew. Harbor crews sit it out.</p>
+      <p>Before the damage, each of you may play an <b>Ambush</b> order or Pass. The captain without initiative is asked first. Two passes in a row starts the strike. Playing an order resets that count. Only an Order with Ambush can be played here, and it still costs its Supply.</p>
+      <p>The helm tells you how much damage you deal. That number is your crews\u2019 Might added together, plus Entrench if you held the Region when Claim began. One enemy crew takes all of it. Several enemies, and you split the points. Assign every point. Both sides deal their damage, then any crew that has reached its Endurance falls.</p>
+      <p>Damage clears after Claim. A bonus that lasts until end of turn is already gone. A bonus that lasts until end of the round still counts during Claim.</p>`
+  },
+  {
+    kicker: "Before the first turn",
+    title: "Your opening hand",
+    body: `<p>Each of you draws 6 cards. The helm says to click any cards you want to set aside. You draw that many back. Those cards return to your deck, and the deck is shuffled. Set aside none to keep the hand.</p>
+      <p>You may do this once. The captain with initiative chooses first.</p>
+      <p>The other captain then takes the top card of their deck into Stores. It is ready to spend.</p>
+      <p>Against the computer, the screen stays with you. Against a friend, pass the screen when it asks. The hand stays covered until that player takes the helm.</p>
+      <p>A deck is 40 cards. The discard is not shuffled back in. If you must draw and the deck is empty, the other captain gains 2 Renown for each card you cannot draw. The voyage goes on.</p>`
+  },
+  {
+    kicker: "On the cards",
+    title: "Words the table uses",
+    body: ""
+  }
+];
+function lessonWords() {
+  const keys = Object.entries(KEYWORD_HELP).map(([key, help]) => `<p><b>${cap2(key)}.</b> ${esc2(help)}</p>`).join("");
+  return `<p>The sentence in the helm is the next decision. Glowing spots are legal. Click a card, then click where it goes. Right-click a card to read it large.</p>
+    <p><b>Survey</b> looks at hidden coasts. It does not March a crew in, so nobody lands.</p>
+    <div class="lesson-keys">${keys}</div>
+    <p>Tips can sit under that sentence while you play. Turn them off whenever you like. How to play stays in the header, and on the screen where you choose a deck.</p>`;
+}
+function closeLesson() {
+  lessonOpen = false;
+  writeFlag(LESSON_SEEN_KEY, true);
+}
+function paintLesson() {
+  const host = document.getElementById("lesson");
+  if (!host) return;
+  if (!lessonOpen) {
+    host.hidden = true;
+    host.innerHTML = "";
+    return;
+  }
+  const page = LESSON[lessonPage] ?? LESSON[0];
+  const last = lessonPage >= LESSON.length - 1;
+  const body = page.body || lessonWords();
+  const farewell = last ? `<p class="muted">${choosing ? "Closing this does not deal a game. Set sail when you want to play." : "Closing this leaves the table as it is."}</p>` : "";
+  const dots = LESSON.map((_, index) => `<button type="button" class="dot ${index === lessonPage ? "on" : ""}" data-go="lesson-page" data-page="${index}" aria-label="Page ${index + 1} of ${LESSON.length}"></button>`).join("");
+  host.hidden = false;
+  host.innerHTML = `<article class="lesson-card" data-go="lesson-hold" tabindex="-1">
+      <div class="lesson-top"><p class="kicker">${esc2(page.kicker)} \xB7 ${lessonPage + 1} of ${LESSON.length}</p><button type="button" class="chip quiet" data-go="lesson-close">Close</button></div>
+      <h2 id="lesson-title">${esc2(page.title)}</h2>
+      ${body}
+      ${farewell}
+      <div class="lesson-foot">
+        <button type="button" class="chip ${coachOn ? "on" : ""}" data-go="coach-toggle" aria-pressed="${coachOn}">${coachOn ? "Tips during play: on" : "Tips during play: off"}</button>
+        <div class="lesson-nav">
+          <button type="button" class="chip" data-go="lesson-prev" ${lessonPage === 0 ? "disabled" : ""}>Back</button>
+          <button type="button" class="brass" data-go="lesson-next">${last ? choosing ? "Choose a deck" : "Back to the table" : "Next"}</button>
+        </div>
+      </div>
+      <div class="lesson-dots">${dots}</div>
+    </article>`;
+  const card = host.querySelector(".lesson-card");
+  if (card) {
+    card.scrollTop = 0;
+    card.focus({ preventScroll: true });
+  }
+}
+function lessonClick(go, target2) {
+  if (go === "lesson-hold") return true;
+  if (go === "how") {
+    lessonOpen = true;
+    lessonPage = 0;
+    paintLesson();
+    return true;
+  }
+  if (go === "lesson-close") {
+    closeLesson();
+    paintLesson();
+    return true;
+  }
+  if (go === "lesson-prev") {
+    lessonPage = Math.max(0, lessonPage - 1);
+    paintLesson();
+    return true;
+  }
+  if (go === "lesson-next") {
+    if (lessonPage >= LESSON.length - 1) closeLesson();
+    else lessonPage += 1;
+    paintLesson();
+    return true;
+  }
+  if (go === "lesson-page") {
+    const page = Number(target2.dataset.page);
+    if (Number.isInteger(page) && page >= 0 && page < LESSON.length) lessonPage = page;
+    paintLesson();
+    return true;
+  }
+  if (go === "coach-toggle") {
+    coachOn = !coachOn;
+    writeFlag(COACH_KEY, coachOn);
+    paintLesson();
+    if (!choosing && !covered) render();
+    return true;
+  }
+  if (go === "coach-off") {
+    coachOn = false;
+    writeFlag(COACH_KEY, false);
+    render();
+    return true;
+  }
+  return false;
+}
 function accentOf(owner2) {
   return owner2 == null ? "#c9a44c" : SEAT_COLOR[owner2];
 }
@@ -10239,6 +10569,29 @@ function prompt(seen) {
   }
   return "Your turn. Pick a card or a ready crew. Stow one card for Supply.";
 }
+function coachText(seen) {
+  var _a3;
+  if (!coachOn || seen.over) return "";
+  const decision = yourDecision();
+  if (!decision) {
+    if (vsComputer() && ((_a3 = state.decision) == null ? void 0 : _a3.player) === AI_SEAT) return "The computer is taking its turn. You act again when it finishes, or when Claim asks you for a choice.";
+    return "";
+  }
+  if (decision.type === "mulligan") return "This happens once. Click cards you do not want, then the brass button. You draw that many back. Click none to keep all six. The captain with initiative chooses first.";
+  if (decision.type === "discard") return "A hand ends at 8. Click exactly the extra cards, then discard them. The rest stay.";
+  if (decision.type === "surveyLook") return "Survey looks at a hidden coast. It does not March a crew in, so the coast\u2019s landing does not happen.";
+  if (decision.type === "surveyFlip") return "Flip any coast you just looked at, or none. Leave it face down and the other captain still cannot see it.";
+  if (decision.type === "ambush") return "Play an Ambush order, or Pass. The captain without initiative goes first. Two passes in a row starts the strike. Playing an order resets that count.";
+  if (decision.type === "assign") return "The helm\u2019s number is your damage. Put every point on an enemy crew. Both sides assign, then any crew at its Endurance falls.";
+  if (decision.type === "pick") return "Only the glowing spots are legal. The card does the rest.";
+  if (decision.type === "choose") return "Pick one. The other option does not happen.";
+  if (decision.type === "command" && selected) {
+    if (seen.crews.some((crew) => crew.iid === selected)) return "A crew Marches once. From Harbor, to a coast. From a coast, to a neighbor or back to Harbor. A face-down coast is revealed when you March in.";
+    return "The coin is the Supply you spend. A gold, timber, or spice mark is a Good a Region you control must produce. You do not spend the Good.";
+  }
+  if (decision.type === "command") return "Stow one card if you need Supply. Play what you can pay for, or March a crew that is already out. Then End turn. Supply you do not spend stays ready through Claim.";
+  return "";
+}
 function eventLine(event, viewer) {
   const who = (p) => p === viewer ? "You" : seatName(p);
   if (event.type === "draw") return event.player === viewer && event.cardIds.length ? `You draw ${event.cardIds.map(cardName).join(", ")}.` : event.amount ? `${who(event.player)} draw${event.player === viewer ? "" : "s"} ${event.amount}.` : "";
@@ -10304,6 +10657,7 @@ function helm(seen) {
       <div class="init" style="--accent:${SEAT_COLOR[seen.initiative]}" title="Initiative">${icon("compass")}<small>${seatName(seen.initiative)}</small></div>
     </div>
     <p class="prompt">${esc2(prompt(seen))}</p>
+    ${coachText(seen) ? `<p class="coach">${esc2(coachText(seen))} <button type="button" class="chip quiet" data-go="coach-off">Hide tips</button></p>` : ""}
     ${error ? `<p class="alert">${esc2(error)}</p>` : ""}
     ${note ? `<p class="small muted note">${esc2(note)}</p>` : ""}
     ${ambushHint}
@@ -10360,7 +10714,10 @@ function deckPicker() {
     <div class="picker-foot">
       <div class="picker-group"><span class="zone-label">Your opponent</span><div class="segs">${modeButtons}</div></div>
       <div class="picker-group"><span class="zone-label">${setup.mode === "hotseat" ? "Your friend's deck" : "Their deck"}</span><div class="foe-chips">${foes}</div></div>
-      <button type="button" class="brass big sail" data-go="sail">Set sail</button>
+      <div class="sail-actions">
+        <button type="button" class="brass big sail" data-go="sail">Set sail</button>
+        <button type="button" class="chip" data-go="how">How to play</button>
+      </div>
     </div>
     <p class="muted small picker-hint">Click a card to see it full size. Each deck is 40 cards: 24 from its faction, 14 Basics and 2 Neutral.</p>
   </section>`;
@@ -10394,12 +10751,13 @@ function render() {
       <p>${esc2(waiting)}</p>
       <p class="muted">Round ${seen.round} \xB7 Renown ${seen.renown[0]} to ${seen.renown[1]}</p>
       <button type="button" class="brass big" data-go="sit">Take the helm</button>
+      <button type="button" class="chip how-link" data-go="how">How to play</button>
     </section>`;
     return;
   }
   cover.hidden = true;
   cover.innerHTML = "";
-  const over = seen.over ? `<div class="victory" style="--accent:${seen.over.winner == null ? "#c9a44c" : SEAT_COLOR[seen.over.winner]}"><div><p class="kicker">The voyage is over</p><h2>${esc2(prompt(seen))}</h2><div class="victory-actions"><button type="button" class="brass big" data-go="again">Sail again</button><button type="button" class="chip" data-go="change">Change decks</button></div></div></div>` : "";
+  const over = seen.over ? `<div class="victory" style="--accent:${seen.over.winner == null ? "#c9a44c" : SEAT_COLOR[seen.over.winner]}"><div><p class="kicker">The voyage is over</p><h2>${esc2(prompt(seen))}</h2><div class="victory-actions"><button type="button" class="brass big" data-go="again">Sail again</button><button type="button" class="chip" data-go="change">Change decks</button><button type="button" class="chip" data-go="how">How to play</button></div></div></div>` : "";
   table.innerHTML = `
     <div class="stage ${selected ? "selecting" : ""}">
       ${track(seen)}
@@ -10515,6 +10873,7 @@ function boot(nextSeed) {
   scheduleComputer();
 }
 function activate(target2) {
+  if (target2.dataset.go && lessonClick(target2.dataset.go, target2)) return;
   if (target2.dataset.go === "concede") {
     if (!armConcede) {
       armConcede = true;
@@ -10652,6 +11011,24 @@ document.body.addEventListener("click", (event) => {
   if (target2 instanceof HTMLElement) activate(target2);
 });
 document.body.addEventListener("keydown", (event) => {
+  if (lessonOpen && (event.key === "ArrowRight" || event.key === "ArrowLeft")) {
+    event.preventDefault();
+    if (event.key === "ArrowRight") lessonClick("lesson-next", document.body);
+    else lessonClick("lesson-prev", document.body);
+    return;
+  }
+  if (lessonOpen && event.key === "Escape") {
+    closeLesson();
+    paintLesson();
+    return;
+  }
+  if (lessonOpen) {
+    const host = document.getElementById("lesson");
+    if (!(event.target instanceof Node) || !(host == null ? void 0 : host.contains(event.target))) {
+      if (event.key === "Enter" || event.key === " ") event.preventDefault();
+      return;
+    }
+  }
   if (event.key === "Escape") {
     if (inspecting) inspecting = null;
     else selected = null;
@@ -10747,5 +11124,10 @@ async function start() {
   }
   choosing = true;
   render();
+  if (!readFlag(LESSON_SEEN_KEY, false)) {
+    lessonOpen = true;
+    lessonPage = 0;
+    paintLesson();
+  }
 }
 void start();
