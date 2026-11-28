@@ -1236,7 +1236,7 @@ var isAsync = (x) => typeof Promise !== "undefined" && x instanceof Promise;
 var errorUtil;
 (function(errorUtil2) {
   errorUtil2.errToObj = (message) => typeof message === "string" ? { message } : message || {};
-  errorUtil2.toString = (message) => typeof message === "string" ? message : message?.message;
+  errorUtil2.toString = (message) => typeof message === "string" ? message : message == null ? void 0 : message.message;
 })(errorUtil || (errorUtil = {}));
 
 // node_modules/.pnpm/zod@3.25.76/node_modules/zod/v3/types.js
@@ -1352,10 +1352,10 @@ var ZodType = class {
     const ctx = {
       common: {
         issues: [],
-        async: params?.async ?? false,
-        contextualErrorMap: params?.errorMap
+        async: (params == null ? void 0 : params.async) ?? false,
+        contextualErrorMap: params == null ? void 0 : params.errorMap
       },
-      path: params?.path || [],
+      path: (params == null ? void 0 : params.path) || [],
       schemaErrorMap: this._def.errorMap,
       parent: null,
       data,
@@ -1365,6 +1365,7 @@ var ZodType = class {
     return handleResult(ctx, result);
   }
   "~validate"(data) {
+    var _a3, _b;
     const ctx = {
       common: {
         issues: [],
@@ -1385,7 +1386,7 @@ var ZodType = class {
           issues: ctx.common.issues
         };
       } catch (err) {
-        if (err?.message?.toLowerCase()?.includes("encountered")) {
+        if ((_b = (_a3 = err == null ? void 0 : err.message) == null ? void 0 : _a3.toLowerCase()) == null ? void 0 : _b.includes("encountered")) {
           this["~standard"].async = true;
         }
         ctx.common = {
@@ -1410,10 +1411,10 @@ var ZodType = class {
     const ctx = {
       common: {
         issues: [],
-        contextualErrorMap: params?.errorMap,
+        contextualErrorMap: params == null ? void 0 : params.errorMap,
         async: true
       },
-      path: params?.path || [],
+      path: (params == null ? void 0 : params.path) || [],
       schemaErrorMap: this._def.errorMap,
       parent: null,
       data,
@@ -1644,7 +1645,7 @@ function isValidJWT(jwt, alg) {
     const decoded = JSON.parse(atob(base64));
     if (typeof decoded !== "object" || decoded === null)
       return false;
-    if ("typ" in decoded && decoded?.typ !== "JWT")
+    if ("typ" in decoded && (decoded == null ? void 0 : decoded.typ) !== "JWT")
       return false;
     if (!decoded.alg)
       return false;
@@ -2033,10 +2034,10 @@ var ZodString = class _ZodString extends ZodType {
     }
     return this._addCheck({
       kind: "datetime",
-      precision: typeof options?.precision === "undefined" ? null : options?.precision,
-      offset: options?.offset ?? false,
-      local: options?.local ?? false,
-      ...errorUtil.errToObj(options?.message)
+      precision: typeof (options == null ? void 0 : options.precision) === "undefined" ? null : options == null ? void 0 : options.precision,
+      offset: (options == null ? void 0 : options.offset) ?? false,
+      local: (options == null ? void 0 : options.local) ?? false,
+      ...errorUtil.errToObj(options == null ? void 0 : options.message)
     });
   }
   date(message) {
@@ -2052,8 +2053,8 @@ var ZodString = class _ZodString extends ZodType {
     }
     return this._addCheck({
       kind: "time",
-      precision: typeof options?.precision === "undefined" ? null : options?.precision,
-      ...errorUtil.errToObj(options?.message)
+      precision: typeof (options == null ? void 0 : options.precision) === "undefined" ? null : options == null ? void 0 : options.precision,
+      ...errorUtil.errToObj(options == null ? void 0 : options.message)
     });
   }
   duration(message) {
@@ -2070,8 +2071,8 @@ var ZodString = class _ZodString extends ZodType {
     return this._addCheck({
       kind: "includes",
       value,
-      position: options?.position,
-      ...errorUtil.errToObj(options?.message)
+      position: options == null ? void 0 : options.position,
+      ...errorUtil.errToObj(options == null ? void 0 : options.message)
     });
   }
   startsWith(value, message) {
@@ -2206,7 +2207,7 @@ ZodString.create = (params) => {
   return new ZodString({
     checks: [],
     typeName: ZodFirstPartyTypeKind.ZodString,
-    coerce: params?.coerce ?? false,
+    coerce: (params == null ? void 0 : params.coerce) ?? false,
     ...processCreateParams(params)
   });
 };
@@ -2446,7 +2447,7 @@ ZodNumber.create = (params) => {
   return new ZodNumber({
     checks: [],
     typeName: ZodFirstPartyTypeKind.ZodNumber,
-    coerce: params?.coerce || false,
+    coerce: (params == null ? void 0 : params.coerce) || false,
     ...processCreateParams(params)
   });
 };
@@ -2618,7 +2619,7 @@ ZodBigInt.create = (params) => {
   return new ZodBigInt({
     checks: [],
     typeName: ZodFirstPartyTypeKind.ZodBigInt,
-    coerce: params?.coerce ?? false,
+    coerce: (params == null ? void 0 : params.coerce) ?? false,
     ...processCreateParams(params)
   });
 };
@@ -2643,7 +2644,7 @@ var ZodBoolean = class extends ZodType {
 ZodBoolean.create = (params) => {
   return new ZodBoolean({
     typeName: ZodFirstPartyTypeKind.ZodBoolean,
-    coerce: params?.coerce || false,
+    coerce: (params == null ? void 0 : params.coerce) || false,
     ...processCreateParams(params)
   });
 };
@@ -2751,7 +2752,7 @@ var ZodDate = class _ZodDate extends ZodType {
 ZodDate.create = (params) => {
   return new ZodDate({
     checks: [],
-    coerce: params?.coerce || false,
+    coerce: (params == null ? void 0 : params.coerce) || false,
     typeName: ZodFirstPartyTypeKind.ZodDate,
     ...processCreateParams(params)
   });
@@ -3125,7 +3126,8 @@ var ZodObject = class _ZodObject extends ZodType {
       unknownKeys: "strict",
       ...message !== void 0 ? {
         errorMap: (issue, ctx) => {
-          const defaultError = this._def.errorMap?.(issue, ctx).message ?? ctx.defaultError;
+          var _a3, _b;
+          const defaultError = ((_b = (_a3 = this._def).errorMap) == null ? void 0 : _b.call(_a3, issue, ctx).message) ?? ctx.defaultError;
           if (issue.code === "unrecognized_keys")
             return {
               message: errorUtil.errToObj(message).message ?? defaultError
@@ -6792,9 +6794,10 @@ function isDraft(value) {
   return !!value && !!value[DRAFT_STATE];
 }
 function isDraftable(value) {
+  var _a3;
   if (!value)
     return false;
-  return isPlainObject(value) || Array.isArray(value) || !!value[DRAFTABLE] || !!value.constructor?.[DRAFTABLE] || isMap(value) || isSet(value);
+  return isPlainObject(value) || Array.isArray(value) || !!value[DRAFTABLE] || !!((_a3 = value.constructor) == null ? void 0 : _a3[DRAFTABLE]) || isMap(value) || isSet(value);
 }
 var objectCtorString = Object.prototype.constructor.toString();
 var cachedCtorStrings = /* @__PURE__ */ new WeakMap();
@@ -7166,13 +7169,13 @@ var objectTraps = {
   },
   set(state2, prop, value) {
     const desc = getDescriptorFromProto(latest(state2), prop);
-    if (desc?.set) {
+    if (desc == null ? void 0 : desc.set) {
       desc.set.call(state2.draft_, value);
       return true;
     }
     if (!state2.modified_) {
       const current2 = peek(latest(state2), prop);
-      const currentState = current2?.[DRAFT_STATE];
+      const currentState = current2 == null ? void 0 : current2[DRAFT_STATE];
       if (currentState && currentState.base_ === value) {
         state2.copy_[prop] = value;
         state2.assigned_[prop] = false;
@@ -7251,11 +7254,12 @@ function peek(draft, prop) {
   return source[prop];
 }
 function readPropFromProto(state2, source, prop) {
+  var _a3;
   const desc = getDescriptorFromProto(source, prop);
   return desc ? `value` in desc ? desc.value : (
     // This is a very special case, if the prop is a getter defined by the
     // prototype, we should invoke it with the draft as context!
-    desc.get?.call(state2.draft_)
+    (_a3 = desc.get) == null ? void 0 : _a3.call(state2.draft_)
   ) : void 0;
 }
 function getDescriptorFromProto(source, prop) {
@@ -7349,11 +7353,11 @@ var Immer2 = class {
       });
       return [result, patches, inversePatches];
     };
-    if (typeof config?.autoFreeze === "boolean")
+    if (typeof (config == null ? void 0 : config.autoFreeze) === "boolean")
       this.setAutoFreeze(config.autoFreeze);
-    if (typeof config?.useStrictShallowCopy === "boolean")
+    if (typeof (config == null ? void 0 : config.useStrictShallowCopy) === "boolean")
       this.setUseStrictShallowCopy(config.useStrictShallowCopy);
-    if (typeof config?.useStrictIteration === "boolean")
+    if (typeof (config == null ? void 0 : config.useStrictIteration) === "boolean")
       this.setUseStrictIteration(config.useStrictIteration);
   }
   createDraft(base) {
@@ -7548,7 +7552,10 @@ function conditionMet(state2, condition2, player, here) {
     case "controlPositions":
       return condition2.positions.every((p) => mine.includes(p - 1));
     case "outpostRegions":
-      return mine.filter((i) => state2.regions[i].outpost?.owner === player).length >= condition2.n;
+      return mine.filter((i) => {
+        var _a3;
+        return ((_a3 = state2.regions[i].outpost) == null ? void 0 : _a3.owner) === player;
+      }).length >= condition2.n;
     case "goodsAtLeast":
       return goodsOf(state2, player).size >= condition2.n;
     case "crewsInRegions":
@@ -7624,10 +7631,11 @@ function enduranceOf(state2, crew) {
   return Math.max(1, base + crew.mods.reduce((sum, mod) => sum + mod.endurance, 0) + auraStats(state2, crew).endurance);
 }
 function crewMight(state2, crew, clash) {
+  var _a3;
   const base = getCard(crew.cardId).might ?? 0;
   let might = base + crew.mods.reduce((sum, mod) => sum + mod.might, 0) + auraStats(state2, crew).might;
   if (clash && crew.where.zone === "region" && hasKeyword(state2, crew, "entrench")) {
-    const held = state2.claim?.controlAtStart[crew.where.index];
+    const held = (_a3 = state2.claim) == null ? void 0 : _a3.controlAtStart[crew.where.index];
     if (held === crew.owner) might += 1;
   }
   return Math.max(0, might);
@@ -7642,7 +7650,8 @@ function sideMight(state2, player, index, clash) {
   return sum;
 }
 function entryTax(state2, player, index) {
-  const outpost = state2.regions[index]?.outpost;
+  var _a3;
+  const outpost = (_a3 = state2.regions[index]) == null ? void 0 : _a3.outpost;
   if (!outpost || outpost.owner === player) return 0;
   return getCard(outpost.cardId).abilities.reduce((t, a) => t + (a.on === "static" && a.aura.aura === "taxEntry" ? a.aura.amount : 0), 0);
 }
@@ -7696,7 +7705,8 @@ function regionMatches(state2, index, filter, player, mustHaveCrewsOf) {
   return true;
 }
 function crewCap(regionId) {
-  return trait(regionId, "crewCap")?.n ?? 5;
+  var _a3;
+  return ((_a3 = trait(regionId, "crewCap")) == null ? void 0 : _a3.n) ?? 5;
 }
 function forbidsHarbor(regionId) {
   return Boolean(trait(regionId, "cantEnterFromHarbor"));
@@ -8031,8 +8041,9 @@ function steal(state2, taker, victim, amount, events, byRaid) {
   }
 }
 function raid(state2, taker, victim, index, events) {
+  var _a3;
   const region = state2.regions[index];
-  const per = 1 + (trait(region.regionId, "raidExtra")?.extra ?? 0);
+  const per = 1 + (((_a3 = trait(region.regionId, "raidExtra")) == null ? void 0 : _a3.extra) ?? 0);
   for (const crew of crewsAt(state2, index)) {
     if (crew.owner !== taker || !hasKeyword(state2, crew, "raid")) continue;
     steal(state2, taker, victim, per, events, true);
@@ -8221,7 +8232,8 @@ function applyFx(state2, fx3, events) {
   }
 }
 function choiceOpen(state2) {
-  const kind = state2.decision?.type;
+  var _a3;
+  const kind = (_a3 = state2.decision) == null ? void 0 : _a3.type;
   return kind != null && kind !== "command";
 }
 function run(state2, events) {
@@ -8593,7 +8605,8 @@ function enterRegion(state2, crew, index) {
   );
 }
 function perform(state2, action, events) {
-  const player = state2.decision?.player;
+  var _a3;
+  const player = (_a3 = state2.decision) == null ? void 0 : _a3.player;
   if (action.type === "concede") {
     endGame(state2, other(action.player), "concede", events);
     return;
@@ -8670,7 +8683,7 @@ function perform(state2, action, events) {
       return;
     case "pick": {
       const decision = state2.decision;
-      if (decision?.type !== "pick") throw new Error("Nothing to pick.");
+      if ((decision == null ? void 0 : decision.type) !== "pick") throw new Error("Nothing to pick.");
       const ctx = decision.kind === "region" ? { ...decision.ctx, region: action.choice } : { ...decision.ctx, target: action.choice };
       state2.decision = null;
       state2.queue.unshift(...decision.effects.map((effect2) => ({ op: "effect", effect: effect2, ctx })));
@@ -8678,7 +8691,7 @@ function perform(state2, action, events) {
     }
     case "choose": {
       const decision = state2.decision;
-      if (decision?.type !== "choose") throw new Error("Nothing to choose.");
+      if ((decision == null ? void 0 : decision.type) !== "choose") throw new Error("Nothing to choose.");
       state2.decision = null;
       state2.queue.unshift(...decision.options[action.index].map((effect2) => ({ op: "effect", effect: effect2, ctx: decision.ctx })));
       return;
@@ -8703,10 +8716,11 @@ function mulligan(state2, player, iids, events) {
   startTurn(state2, first, events);
 }
 function play(state2, player, action, events) {
+  var _a3, _b;
   const card = action.fromStores ? takeFromStores(state2, player, action.iid) : takeFromHand(state2, player, action.iid);
   const def = getCard(card.cardId);
   let cost = supplyCostOf(state2, def.id, def.type === "outpost" ? action.region : void 0);
-  if (def.type === "crew" && action.dest?.zone === "region") cost += entryTax(state2, player, action.dest.index);
+  if (def.type === "crew" && ((_a3 = action.dest) == null ? void 0 : _a3.zone) === "region") cost += entryTax(state2, player, action.dest.index);
   pay(state2, player, cost);
   events.push({ type: "play", player, cardId: card.cardId });
   if (def.type === "crew") {
@@ -8724,7 +8738,7 @@ function play(state2, player, action, events) {
   }
   if (def.type === "order") {
     state2.players[player].discard.push(card);
-    const ambush = state2.decision?.type === "ambush";
+    const ambush = ((_b = state2.decision) == null ? void 0 : _b.type) === "ambush";
     if (ambush) state2.decision = null;
     const ctx = { player, cardId: def.id, here: null, target: action.target, region: action.region };
     for (const ability2 of def.abilities) if (ability2.on === "onPlay") state2.queue.push({ op: "ability", ability: ability2, ctx });
@@ -8823,7 +8837,8 @@ function copyDeck(ids) {
   return deck;
 }
 function createGame(options = {}) {
-  const decks = [copyDeck(options.decks?.[0]), copyDeck(options.decks?.[1])];
+  var _a3, _b;
+  const decks = [copyDeck((_a3 = options.decks) == null ? void 0 : _a3[0]), copyDeck((_b = options.decks) == null ? void 0 : _b[1])];
   const state2 = {
     rng: (options.seed ?? 1) >>> 0,
     round: 1,
@@ -9035,7 +9050,8 @@ function discardPicks(view2, count) {
 }
 function flipPicks(view2, options) {
   return options.filter((index) => {
-    const id = view2.regions[index]?.regionId;
+    var _a3;
+    const id = (_a3 = view2.regions[index]) == null ? void 0 : _a3.regionId;
     return id ? getRegion(id).traits.some((t) => t.kind === "whenRevealed") : false;
   });
 }
@@ -9155,6 +9171,7 @@ function deckhandChoice(view2, rng2, planning = false) {
   const foe = other(view2.you);
   const ready = view2.stores.filter((c) => !c.exhausted).length;
   const score = (a) => {
+    var _a3;
     if (a.type === "end") return 0.5;
     if (a.type === "abandon") return -5;
     if (a.type === "stow") {
@@ -9163,7 +9180,7 @@ function deckhandChoice(view2, rng2, planning = false) {
     }
     if (a.type === "play") {
       const card = getCard(playable(view2, a.iid));
-      if (card.type === "crew") return 2 + (card.might ?? 0) + (card.endurance ?? 0) * 0.5 + (a.dest?.zone === "region" ? 1 : 0);
+      if (card.type === "crew") return 2 + (card.might ?? 0) + (card.endurance ?? 0) * 0.5 + (((_a3 = a.dest) == null ? void 0 : _a3.zone) === "region" ? 1 : 0);
       if (card.type === "venture") return 2.5;
       if (card.type === "outpost") return 2;
       return 1.5;
@@ -9313,12 +9330,14 @@ function reachableMight(state2, player, index) {
   return total;
 }
 function evaluate(state2, me) {
+  var _a3;
   if (state2.over) return state2.over.winner === me ? 1e4 : state2.over.winner == null ? 0 : -1e4;
   const foe = other(me);
   let score = (state2.players[me].renown - state2.players[foe].renown) * WEIGHTS.renown;
   const held = { 0: 0, 1: 0 };
   const goods = { 0: /* @__PURE__ */ new Set(), 1: /* @__PURE__ */ new Set() };
   state2.regions.forEach((region, index) => {
+    var _a4;
     const mine = sideAt(state2.crews, me, index);
     const theirs = sideAt(state2.crews, foe, index);
     const def = getRegion(region.regionId);
@@ -9341,7 +9360,7 @@ function evaluate(state2, me) {
       const rival = other(owner2);
       const holding = (owner2 === me ? mine : theirs).reduce((t, c) => t + mightOf(c), 0);
       const reach = reachableMight(state2, rival, index);
-      if (state2.decision?.player !== rival && reach > holding) value *= WEIGHTS.contestable;
+      if (((_a4 = state2.decision) == null ? void 0 : _a4.player) !== rival && reach > holding) value *= WEIGHTS.contestable;
       score += (owner2 === me ? 1 : -1) * value;
     }
     const hazard = def.traits.reduce((t, tr) => t + (tr.kind === "atClaimDamageEach" ? tr.amount : 0), 0);
@@ -9367,7 +9386,7 @@ function evaluate(state2, me) {
       for (const ability2 of getCard(venture.cardId).abilities) {
         if (ability2.on !== "atClaim") continue;
         const gain = ability2.effects.reduce((t, e) => t + (e.do === "gainRenown" ? e.amount : 1), 0);
-        const onTrack = ability2.if?.if === "controlAtLeast" ? held[who] >= ability2.if.n : conditionMet(state2, ability2.if, who, null);
+        const onTrack = ((_a3 = ability2.if) == null ? void 0 : _a3.if) === "controlAtLeast" ? held[who] >= ability2.if.n : conditionMet(state2, ability2.if, who, null);
         if (onTrack) score += sign * gain * WEIGHTS.ventureOnTrack / 3;
       }
     }
@@ -9580,7 +9599,8 @@ function fallbackRegion(region) {
   return skyLayer(region.hazard ? SKIES.storm : SKIES.noon, W, H) + (mountain ? ridge(region.id, W, 64, 36, 0.3, "#3a4048", "#e8ecef") : hills(region.id, W, 64, 14, "#2c4034")) + (coastal ? sea(W, 70, "#163a4a", "#6aaab8", H) : hills(`${region.id}b`, W, 84, 8, "#18261c"));
 }
 function regionArt(region) {
-  const scene = REGION_SCENES[region.id]?.() ?? fallbackRegion(region);
+  var _a3;
+  const scene = ((_a3 = REGION_SCENES[region.id]) == null ? void 0 : _a3.call(REGION_SCENES)) ?? fallbackRegion(region);
   return `<svg class="art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scene}</svg>`;
 }
 function chartBack(index) {
@@ -9671,7 +9691,8 @@ function fallbackCard(card, accent) {
   return CARD_SCENES["plant-the-flag"](accent);
 }
 function cardArt(card, accent) {
-  const scene = CARD_SCENES[card.id]?.(accent) ?? fallbackCard(card, accent);
+  var _a3;
+  const scene = ((_a3 = CARD_SCENES[card.id]) == null ? void 0 : _a3.call(CARD_SCENES, accent)) ?? fallbackCard(card, accent);
   return `<svg class="art" viewBox="0 0 ${CW} ${CH}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(50 76) scale(1.28) translate(-50 -76)">${scene}</g></svg>`;
 }
 var ICONS = {
@@ -9720,7 +9741,7 @@ function onSlow(listener) {
   slowNotice = listener;
 }
 async function api(path, body) {
-  const timer = window.setTimeout(() => slowNotice?.(true), 3e3);
+  const timer = window.setTimeout(() => slowNotice == null ? void 0 : slowNotice(true), 3e3);
   try {
     const response = await fetch(`${API}${path}`, {
       method: body === void 0 ? "GET" : "POST",
@@ -9736,7 +9757,7 @@ async function api(path, body) {
     throw new ApiError(0, "Can't reach the Meridian server. Check your connection and try again.");
   } finally {
     window.clearTimeout(timer);
-    slowNotice?.(false);
+    slowNotice == null ? void 0 : slowNotice(false);
   }
 }
 async function currentUser() {
@@ -9787,7 +9808,7 @@ function signInGate(host) {
         <p class="muted small">Meridian is invite-only. Ask the admin for a code.</p>
       </section>`;
       const first = Array.from(host.querySelectorAll("input")).find((input) => !input.value) ?? host.querySelector("input");
-      if (!busy && !message) first?.focus();
+      if (!busy && !message) first == null ? void 0 : first.focus();
     }
     host.addEventListener("click", (event) => {
       const target2 = event.target instanceof Element ? event.target.closest("[data-tab]") : null;
@@ -9897,7 +9918,7 @@ var cap2 = (word) => word.charAt(0).toUpperCase() + word.slice(1);
 var view = () => getPlayerView(state, seat);
 function coastLabel(index, seen) {
   const region = seen.regions[index];
-  if (region?.regionId) return getRegion(region.regionId).name;
+  if (region == null ? void 0 : region.regionId) return getRegion(region.regionId).name;
   return `Coast ${index + 1}`;
 }
 function actsOf(seen) {
@@ -9910,14 +9931,15 @@ function crewLabel(seen, iid) {
   return `${cardName(crew.cardId)} (${where})`;
 }
 function actionLabel(action, seen) {
+  var _a3, _b;
   if (action.type === "end") return "End turn";
   if (action.type === "pass") return "Pass";
   if (action.type === "stow") return "Stow as Supply";
   if (action.type === "abandon") return "Abandon";
   if (action.type === "march") return `March to ${action.dest.zone === "harbor" ? "Harbor" : coastLabel(action.dest.index, seen)}`;
   if (action.type === "play") {
-    if (action.dest?.zone === "harbor") return "Deploy to Harbor";
-    if (action.dest?.zone === "region") return `Deploy to ${coastLabel(action.dest.index, seen)}`;
+    if (((_a3 = action.dest) == null ? void 0 : _a3.zone) === "harbor") return "Deploy to Harbor";
+    if (((_b = action.dest) == null ? void 0 : _b.zone) === "region") return `Deploy to ${coastLabel(action.dest.index, seen)}`;
     if (action.target) return `Target ${crewLabel(seen, action.target)}`;
     if (action.region != null) return `Play at ${coastLabel(action.region, seen)}`;
     return "Play";
@@ -9997,7 +10019,7 @@ function unit(seen, crew) {
   const mine = crew.owner === seat;
   const canAct = mine && actsOf(seen).some((a) => a.type === "march" && a.iid === crew.iid);
   const decision = yourDecision();
-  const assignable = decision?.type === "assign" && decision.targets.includes(crew.iid);
+  const assignable = (decision == null ? void 0 : decision.type) === "assign" && decision.targets.includes(crew.iid);
   const cls = [
     "unit",
     `owner-${crew.owner}`,
@@ -10005,12 +10027,12 @@ function unit(seen, crew) {
     selected === crew.iid ? "selected" : "",
     route ? "target" : "",
     assignable ? "assignable" : "",
-    fx2?.landed.has(crew.iid) ? "fx-land" : "",
-    fx2?.marched.has(crew.iid) ? "fx-march" : "",
-    fx2?.damaged.has(crew.iid) ? "fx-hit" : ""
+    (fx2 == null ? void 0 : fx2.landed.has(crew.iid)) ? "fx-land" : "",
+    (fx2 == null ? void 0 : fx2.marched.has(crew.iid)) ? "fx-march" : "",
+    (fx2 == null ? void 0 : fx2.damaged.has(crew.iid)) ? "fx-hit" : ""
   ].filter(Boolean).join(" ");
   const pips = Array.from({ length: endure }, (_, i) => `<i class="${i < crew.damage ? "lost" : ""}"></i>`).join("");
-  const pop = fx2?.damaged.get(crew.iid) ? `<span class="pop">\u2212${fx2.damaged.get(crew.iid)}</span>` : "";
+  const pop = (fx2 == null ? void 0 : fx2.damaged.get(crew.iid)) ? `<span class="pop">\u2212${fx2.damaged.get(crew.iid)}</span>` : "";
   const keys = def.keywords.length ? `<span class="unit-keys">${def.keywords.map((k) => cap2(k).slice(0, 1)).join("")}</span>` : "";
   const stepper = assignable ? `<div class="stepper"><button type="button" data-bump="${esc2(crew.iid)}" data-dir="-1" aria-label="Less damage">\u2212</button><b>${hits[crew.iid] ?? 0}</b><button type="button" data-bump="${esc2(crew.iid)}" data-dir="1" aria-label="More damage">+</button></div>` : "";
   const clickable = canAct || route;
@@ -10038,7 +10060,7 @@ function regionColumn(seen, index) {
   const pickedHere = picked.has(String(index));
   const crewsOf2 = (owner2) => seen.crews.filter((c) => c.where.zone === "region" && c.where.index === index && c.owner === owner2);
   const lane = (owner2) => {
-    const units = crewsOf2(owner2).map((c) => unit(seen, c)).join("") + (fx2?.ghosts.filter((g) => g.where === index && g.owner === owner2).map(ghost).join("") ?? "");
+    const units = crewsOf2(owner2).map((c) => unit(seen, c)).join("") + ((fx2 == null ? void 0 : fx2.ghosts.filter((g) => g.where === index && g.owner === owner2).map(ghost).join("")) ?? "");
     return `<div class="lane lane-${owner2 === seat ? "you" : "foe"}">${units || `<span class="lane-empty"></span>`}</div>`;
   };
   const mFor = (owner2) => crewsOf2(owner2).reduce((t, c) => t + (getCard(c.cardId).might ?? 0) + c.mods.reduce((s, m) => s + m.might, 0), 0);
@@ -10047,9 +10069,9 @@ function regionColumn(seen, index) {
   let face;
   if (spot.faceUp && known) {
     const goods = known.goods.map((g) => `<span class="good good-${g}" title="${cap2(g)}">${icon(GOOD_ICON[g])}</span>`).join("");
-    const banner = spot.controller != null ? `<span class="flag-banner ${fx2?.control.has(index) ? "fx-plant" : ""}" style="--accent:${SEAT_COLOR[spot.controller]}" title="${seatName(spot.controller)} controls">${icon("banner")}</span>` : "";
+    const banner = spot.controller != null ? `<span class="flag-banner ${(fx2 == null ? void 0 : fx2.control.has(index)) ? "fx-plant" : ""}" style="--accent:${SEAT_COLOR[spot.controller]}" title="${seatName(spot.controller)} controls">${icon("banner")}</span>` : "";
     const post = spot.outpost ? `<span class="outpost-chip" style="--accent:${SEAT_COLOR[spot.outpost.owner]}" title="${esc2(getCard(spot.outpost.cardId).text)}">${icon("crate")}${esc2(cardName(spot.outpost.cardId))}</span>` : "";
-    face = `<div class="region-card ${known.hazard ? "hazard" : ""} ${fx2?.flips.has(index) ? "fx-reveal" : ""}">
+    face = `<div class="region-card ${known.hazard ? "hazard" : ""} ${(fx2 == null ? void 0 : fx2.flips.has(index)) ? "fx-reveal" : ""}">
       <div class="region-art">${regionArt(known)}</div>
       <div class="region-head"><h3>${esc2(known.name)}</h3><span class="renown-ribbon" title="Renown at each Claim">${icon("star")}<b>${known.renown}</b></span></div>
       ${banner}
@@ -10095,7 +10117,7 @@ function storesPile(seen, player) {
 }
 function harbor(seen, player) {
   const route = player === seat && routes.has("harbor") ? "harbor" : "";
-  const units = seen.crews.filter((c) => c.where.zone === "harbor" && c.owner === player).map((c) => unit(seen, c)).join("") + (fx2?.ghosts.filter((g) => g.where === "harbor" && g.owner === player).map(ghost).join("") ?? "");
+  const units = seen.crews.filter((c) => c.where.zone === "harbor" && c.owner === player).map((c) => unit(seen, c)).join("") + ((fx2 == null ? void 0 : fx2.ghosts.filter((g) => g.where === "harbor" && g.owner === player).map(ghost).join("")) ?? "");
   return `<div class="zone harbor ${route ? "target" : ""}" ${route ? `data-route="harbor" role="button" tabindex="0"` : ""}>
     <div class="zone-label">${icon("ship")} Harbor</div>
     <div class="dock">${units || `<span class="muted small">No crews waiting</span>`}</div>
@@ -10122,7 +10144,8 @@ function deckZone(seen, player) {
   </div>`;
 }
 function crest(player, seen) {
-  const turn = seen.decision?.player === player;
+  var _a3;
+  const turn = ((_a3 = seen.decision) == null ? void 0 : _a3.player) === player;
   const init = seen.initiative === player;
   return `<div class="crest ${turn ? "active" : ""}" style="--accent:${SEAT_COLOR[player]}">
     <div class="crest-badge">${icon("ship")}</div>
@@ -10153,10 +10176,12 @@ function youRow(seen) {
   </section>`;
 }
 function handFan(seen) {
-  const choosing2 = seen.decision?.type === "mulligan" || seen.decision?.type === "discard";
+  var _a3, _b;
+  const choosing2 = ((_a3 = seen.decision) == null ? void 0 : _a3.type) === "mulligan" || ((_b = seen.decision) == null ? void 0 : _b.type) === "discard";
   const all = actsOf(seen);
   const n = seen.hand.length;
   const cards = seen.hand.map((card, i) => {
+    var _a4;
     const def = getCard(card.cardId);
     const playable2 = all.some((a) => (a.type === "play" || a.type === "stow") && a.iid === card.iid);
     const cls = [
@@ -10165,7 +10190,7 @@ function handFan(seen) {
       selected === card.iid ? "selected" : "",
       picked.has(card.iid) ? "set-aside" : ""
     ].join(" ");
-    const badge = picked.has(card.iid) ? `<span class="aside-badge">${seen.decision?.type === "discard" ? "Discard" : "Set aside"}</span>` : "";
+    const badge = picked.has(card.iid) ? `<span class="aside-badge">${((_a4 = seen.decision) == null ? void 0 : _a4.type) === "discard" ? "Discard" : "Set aside"}</span>` : "";
     return cardFace(def, {
       iid: card.iid,
       owner: seat,
@@ -10224,7 +10249,7 @@ function eventLine(event, viewer) {
   if (event.type === "defeat") return `${cardName(event.cardId)} falls.`;
   if (event.type === "control") {
     const region = state.regions[event.index];
-    const where = region?.faceUp ? getRegion(region.regionId).name : `Coast ${event.index + 1}`;
+    const where = (region == null ? void 0 : region.faceUp) ? getRegion(region.regionId).name : `Coast ${event.index + 1}`;
     return event.player == null ? `${where} is abandoned.` : `${who(event.player)} take${event.player === viewer ? "" : "s"} ${where}.`;
   }
   if (event.type === "play") return `${who(event.player)} play${event.player === viewer ? "" : "s"} ${cardName(event.cardId)}.`;
@@ -10243,6 +10268,7 @@ function track(seen) {
   return `<aside class="track" aria-label="Renown race to 15"><div class="track-title">Renown</div><div class="track-bar">${ticks}${token(0)}${token(1)}<span class="goal">15</span></div></aside>`;
 }
 function helm(seen) {
+  var _a3, _b;
   const all = actsOf(seen);
   const end = all.find((a) => a.type === "end");
   const pass = all.find((a) => a.type === "pass");
@@ -10261,16 +10287,16 @@ function helm(seen) {
     big.push(`<button type="button" class="brass big" data-go="assign" ${sum === assign.amount ? "" : "disabled"}>Strike ${sum} / ${assign.amount}</button>`);
   }
   const decisionNow = yourDecision();
-  const chooseButtons = decisionNow?.type === "choose" ? decisionNow.options.map((option, index) => {
+  const chooseButtons = (decisionNow == null ? void 0 : decisionNow.type) === "choose" ? decisionNow.options.map((option, index) => {
     const label = option.map((e) => effectText(e, cardName(decisionNow.ctx.cardId))).join(", then ");
     return `<button type="button" class="brass big" data-act="${trayActions.push({ type: "choose", index }) - 1}">${esc2(label.charAt(0).toUpperCase() + label.slice(1))}</button>`;
   }).join("") : "";
   if (chooseButtons) big.push(chooseButtons);
   const tray = selectionActions(seen).map((a) => `<button type="button" class="chip" data-act="${trayActions.push(a) - 1}">${esc2(actionLabel(a, seen))}</button>`).join("");
-  const orders = seen.decision?.type === "ambush" ? all.filter((a) => a.type === "play" && !selected) : [];
+  const orders = ((_a3 = seen.decision) == null ? void 0 : _a3.type) === "ambush" ? all.filter((a) => a.type === "play" && !selected) : [];
   const ambushHint = orders.length ? `<p class="small muted">Pick an Ambush order from your hand.</p>` : "";
-  const phase = state.claim ? "Claim" : seen.decision?.type === "mulligan" ? "Mulligan" : "Command";
-  const lines = (fx2?.lines.length ? fx2.lines : redactEvents(log, seat).slice(-6).map((e) => eventLine(e, seat)).filter(Boolean)).slice(-7);
+  const phase = state.claim ? "Claim" : ((_b = seen.decision) == null ? void 0 : _b.type) === "mulligan" ? "Mulligan" : "Command";
+  const lines = ((fx2 == null ? void 0 : fx2.lines.length) ? fx2.lines : redactEvents(log, seat).slice(-6).map((e) => eventLine(e, seat)).filter(Boolean)).slice(-7);
   return `<aside class="helm">
     <div class="helm-top">
       <div class="round"><small>Round</small><b>${seen.round}</b></div>
@@ -10290,7 +10316,7 @@ function helm(seen) {
 function computeRoutes(seen) {
   routes = /* @__PURE__ */ new Map();
   const decision = yourDecision();
-  if (decision?.type === "pick") {
+  if ((decision == null ? void 0 : decision.type) === "pick") {
     for (const choice of decision.options) routes.set(decision.kind === "region" ? `r${choice}` : `c${choice}`, { type: "pick", choice });
     return;
   }
@@ -10346,6 +10372,7 @@ function saveSetup() {
   }
 }
 function render() {
+  var _a3, _b, _c, _d, _e;
   if (choosing) {
     table.innerHTML = "";
     cover.hidden = false;
@@ -10359,7 +10386,7 @@ function render() {
   if (covered && !seen.over) {
     table.innerHTML = "";
     cover.hidden = false;
-    const waiting = seen.decision?.type === "mulligan" ? "Choose your opening hand." : seen.decision?.type === "ambush" ? "An Ambush window is open." : seen.decision?.type === "assign" ? "Assign your strike." : seen.decision?.type?.startsWith("survey") ? "Survey the coast." : "Your turn to command.";
+    const waiting = ((_a3 = seen.decision) == null ? void 0 : _a3.type) === "mulligan" ? "Choose your opening hand." : ((_b = seen.decision) == null ? void 0 : _b.type) === "ambush" ? "An Ambush window is open." : ((_c = seen.decision) == null ? void 0 : _c.type) === "assign" ? "Assign your strike." : ((_e = (_d = seen.decision) == null ? void 0 : _d.type) == null ? void 0 : _e.startsWith("survey")) ? "Survey the coast." : "Your turn to command.";
     cover.innerHTML = `<section class="cover-card" style="--accent:${SEAT_COLOR[seat]}">
       <div class="cover-ship">${icon("ship")}</div>
       <p class="kicker">Hand the screen across</p>
@@ -10406,7 +10433,8 @@ function collectFx(before, after, events) {
   return out;
 }
 function send(action) {
-  const prevPlayer = state.decision?.player ?? null;
+  var _a3, _b, _c;
+  const prevPlayer = ((_a3 = state.decision) == null ? void 0 : _a3.player) ?? null;
   const before = state;
   try {
     const result = applyAction(state, action);
@@ -10414,7 +10442,7 @@ function send(action) {
     log.push(...result.events);
     actions.push(action);
     error = "";
-    const next2 = state.decision?.player ?? null;
+    const next2 = ((_b = state.decision) == null ? void 0 : _b.player) ?? null;
     const viewer = vsComputer() ? HUMAN : next2 ?? seat;
     const batch = collectFx(before, state, result.events);
     batch.lines = redactEvents(result.events, viewer).map((e) => eventLine(e, viewer)).filter(Boolean);
@@ -10424,7 +10452,7 @@ function send(action) {
     render();
     return;
   }
-  const next = state.decision?.player ?? null;
+  const next = ((_c = state.decision) == null ? void 0 : _c.player) ?? null;
   picked = /* @__PURE__ */ new Set();
   hits = {};
   armConcede = false;
@@ -10437,13 +10465,15 @@ function send(action) {
   scheduleComputer();
 }
 function scheduleComputer() {
+  var _a3;
   if (aiTimer != null) window.clearTimeout(aiTimer);
   aiTimer = null;
-  if (!vsComputer() || state.over || state.decision?.player !== AI_SEAT) return;
+  if (!vsComputer() || state.over || ((_a3 = state.decision) == null ? void 0 : _a3.player) !== AI_SEAT) return;
   const level = mode;
   aiTimer = window.setTimeout(() => {
+    var _a4;
     aiTimer = null;
-    if (state.over || state.decision?.player !== AI_SEAT) return;
+    if (state.over || ((_a4 = state.decision) == null ? void 0 : _a4.player) !== AI_SEAT) return;
     let action;
     try {
       action = chooseAction(getPlayerView(state, AI_SEAT), level, Math.random);
@@ -10456,6 +10486,7 @@ function scheduleComputer() {
   }, AI_CONFIG.thinkDelay);
 }
 function boot(nextSeed) {
+  var _a3;
   seed = nextSeed >>> 0 || 1;
   mode = setup.mode;
   const mine = deckOf(setup.deck);
@@ -10467,7 +10498,7 @@ function boot(nextSeed) {
     seat = HUMAN;
     covered = false;
   } else {
-    seat = state.decision?.player ?? 0;
+    seat = ((_a3 = state.decision) == null ? void 0 : _a3.player) ?? 0;
     covered = state.decision != null;
   }
   log = [];
@@ -10635,11 +10666,12 @@ document.body.addEventListener("keydown", (event) => {
   }
 });
 document.body.addEventListener("contextmenu", (event) => {
+  var _a3, _b;
   const el = event.target instanceof Element ? event.target.closest("[data-card], [data-crew]") : null;
   if (!(el instanceof HTMLElement)) return;
   const iid = el.dataset.card ?? el.dataset.crew;
   const s = state;
-  const cardId = s.players[seat].hand.find((c) => c.iid === iid)?.cardId ?? s.crews.find((c) => c.iid === iid)?.cardId;
+  const cardId = ((_a3 = s.players[seat].hand.find((c) => c.iid === iid)) == null ? void 0 : _a3.cardId) ?? ((_b = s.crews.find((c) => c.iid === iid)) == null ? void 0 : _b.cardId);
   if (!cardId) return;
   event.preventDefault();
   inspecting = cardId;
@@ -10664,14 +10696,16 @@ document.body.addEventListener("pointerout", (event) => {
   }
 });
 var signedIn = !AUTH_REQUIRED;
-document.querySelector("#new")?.addEventListener("click", () => {
+var _a;
+(_a = document.querySelector("#new")) == null ? void 0 : _a.addEventListener("click", () => {
   if (!signedIn) return;
   if (aiTimer != null) window.clearTimeout(aiTimer);
   aiTimer = null;
   choosing = true;
   render();
 });
-document.querySelector("#replay")?.addEventListener("click", async () => {
+var _a2;
+(_a2 = document.querySelector("#replay")) == null ? void 0 : _a2.addEventListener("click", async () => {
   const text = JSON.stringify({ seed, actions });
   try {
     await navigator.clipboard.writeText(text);
@@ -10682,6 +10716,7 @@ document.querySelector("#replay")?.addEventListener("click", async () => {
   render();
 });
 function showAccount(user) {
+  var _a3;
   const node = document.getElementById("account");
   if (!node) return;
   if (!user) {
@@ -10689,7 +10724,7 @@ function showAccount(user) {
     return;
   }
   node.innerHTML = `<span class="who">${icon("ship")} ${esc2(user.name)}</span>${user.isAdmin ? `<a class="chip quiet" href="admin.html">Admin</a>` : ""}<button type="button" class="chip quiet" id="sign-out">Sign out</button>`;
-  document.getElementById("sign-out")?.addEventListener("click", async () => {
+  (_a3 = document.getElementById("sign-out")) == null ? void 0 : _a3.addEventListener("click", async () => {
     try {
       await signOut();
     } finally {

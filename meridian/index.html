@@ -567,20 +567,28 @@
   <main id="table"><p class="loading">Setting up the table…</p></main>
   <div id="cover" hidden></div>
   <script>
+    // Small stand-ins for two newer built-ins, for browsers older than Safari 15.4.
+    if (!Array.prototype.at) {
+      Object.defineProperty(Array.prototype, "at", { configurable: true, writable: true, value: function (i) { i = Math.trunc(i) || 0; if (i < 0) i += this.length; return this[i]; } });
+    }
+    if (!Object.hasOwn) {
+      Object.defineProperty(Object, "hasOwn", { configurable: true, writable: true, value: function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); } });
+    }
     // If the game fails to start, say so plainly instead of leaving a dead page.
     (function () {
       var shown = false;
-      function fail() {
-        if (shown) return;
+      function fail(detail) {
+        if (shown || window.__meridianReady) return;
         shown = true;
         var box = document.getElementById("table");
-        if (box) box.innerHTML = '<div class="load-fail"><h2>The table didn\u2019t load.</h2><p>This usually means part of an update was still on its way. Reload to get the latest version.</p><button type="button" class="brass" onclick="location.reload()">Reload</button></div>';
+        var why = detail ? '<p class="small muted">' + String(detail).replace(/[<>&]/g, "") + "</p>" : "";
+        if (box) box.innerHTML = '<div class="load-fail"><h2>The table didn\u2019t load.</h2><p>Reload to try again. If it keeps happening, tell us which browser you\u2019re using.</p>' + why + '<button type="button" class="brass" onclick="location.reload()">Reload</button></div>';
       }
-      window.addEventListener("error", function (e) { if (!window.__meridianReady) fail(); });
-      window.addEventListener("unhandledrejection", function () { if (!window.__meridianReady) fail(); });
-      setTimeout(function () { if (!window.__meridianReady) fail(); }, 15000);
+      window.addEventListener("error", function (e) { fail(e && (e.message || (e.target && e.target.src && "Could not load " + e.target.src))); }, true);
+      window.addEventListener("unhandledrejection", function (e) { fail(e && e.reason && e.reason.message); });
+      setTimeout(function () { fail("The game script took too long to start."); }, 8000);
     })();
   </script>
-  <script type="module" src="table.js?v=037f9f8afc"></script>
+  <script type="module" src="table.js?v=5efe1be86a"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@ function onSlow(listener) {
   slowNotice = listener;
 }
 async function api(path, body) {
-  const timer = window.setTimeout(() => slowNotice?.(true), 3e3);
+  const timer = window.setTimeout(() => slowNotice == null ? void 0 : slowNotice(true), 3e3);
   try {
     const response = await fetch(`${API}${path}`, {
       method: body === void 0 ? "GET" : "POST",
@@ -27,7 +27,7 @@ async function api(path, body) {
     throw new ApiError(0, "Can't reach the Meridian server. Check your connection and try again.");
   } finally {
     window.clearTimeout(timer);
-    slowNotice?.(false);
+    slowNotice == null ? void 0 : slowNotice(false);
   }
 }
 async function currentUser() {
@@ -77,7 +77,7 @@ function signInGate(host) {
         <p class="muted small">Meridian is invite-only. Ask the admin for a code.</p>
       </section>`;
       const first = Array.from(host.querySelectorAll("input")).find((input) => !input.value) ?? host.querySelector("input");
-      if (!busy && !message) first?.focus();
+      if (!busy && !message) first == null ? void 0 : first.focus();
     }
     host.addEventListener("click", (event) => {
       const target = event.target instanceof Element ? event.target.closest("[data-tab]") : null;
@@ -185,6 +185,7 @@ root.addEventListener("submit", (event) => {
   });
 });
 root.addEventListener("click", (event) => {
+  var _a, _b;
   const el = event.target instanceof Element ? event.target.closest("[data-revoke], [data-reset], [data-disable], [data-copy]") : null;
   if (!el) return;
   if (el.dataset.copy) {
@@ -196,7 +197,7 @@ root.addEventListener("click", (event) => {
     void guarded(() => api("/admin/invites/revoke", { code: el.dataset.revoke }).then(() => void 0));
   }
   if (el.dataset.reset) {
-    const name = players.find((p) => p.id === Number(el.dataset.reset))?.name ?? "this player";
+    const name = ((_a = players.find((p) => p.id === Number(el.dataset.reset))) == null ? void 0 : _a.name) ?? "this player";
     void guarded(async () => {
       const made = await api("/admin/users/reset", { userId: Number(el.dataset.reset) });
       fresh = { code: made.reset.code, label: `One-time reset code for ${name} (works for 48 hours). They enter it on the sign-in screen under Reset password:` };
@@ -204,7 +205,7 @@ root.addEventListener("click", (event) => {
   }
   if (el.dataset.disable) {
     const off = el.dataset.to === "true";
-    const name = players.find((p) => p.id === Number(el.dataset.disable))?.name ?? "this player";
+    const name = ((_b = players.find((p) => p.id === Number(el.dataset.disable))) == null ? void 0 : _b.name) ?? "this player";
     if (off && !confirm(`Turn off ${name}'s account? They are signed out and can't sign in until you turn it back on.`)) return;
     void guarded(() => api("/admin/users/disable", { userId: Number(el.dataset.disable), disabled: off }).then(() => void 0));
   }
